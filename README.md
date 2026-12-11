@@ -52,7 +52,8 @@ and a sample that needs a board and a breakout is out of reach for any of them w
 The same gap exists in production. On a hypervisor, a guest reaches its peripherals through virtio: the guest runs a
 virtio driver and the device lives in another VM or process. The virtio specification defines an I2C adapter (device
 34) and an SPI controller (device 45). For QNX's own guest driver package, `com.qnx.qnx800.target.driver.virtio`, the
-software center's package metadata lists block and console drivers only (see [RESULTS](docs/RESULTS.md#kill-tests)).
+software center's package metadata lists a block driver, a console driver and a startup program (see
+[RESULTS](docs/RESULTS.md#kill-tests)).
 No public QNX port of a virtio I2C or SPI driver was found.
 
 Patchbay fills both: the drivers are ordinary DDK drivers a QNX guest can use on any hypervisor that offers these
@@ -78,7 +79,7 @@ page as text, works from the keyboard, and has no axe-core WCAG 2.2 AA violation
 
 ## How it works
 
-![Architecture: QNX's samples call the DDK libraries and Patchbay's drivers in the guest; QEMU's vhost-user devices hand the queues to the Patchbay back end, which simulates the chips, injects faults and feeds the patch panel](docs/patchbay-architecture.png)
+![Architecture: QNX's samples reach Patchbay's DDK drivers through devctl() in the guest; QEMU's vhost-user devices hand the queues to the Patchbay back end, which simulates the chips, injects faults and feeds the patch panel](docs/patchbay-architecture.png)
 
 <details><summary>The same as text</summary>
 
