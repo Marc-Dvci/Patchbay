@@ -26,7 +26,7 @@ simulates real sensor chips, so QNX's own sensor samples run unmodified in a VM,
 | Track | Low-level Software (device drivers with the QNX DDK) |
 | Built with | QNX SDP 8.0 (`qcc`, `libi2c-master.a`, `libio-spi.a`, `libpci`), QEMU 11.1.3 vhost-user, Python 3.12 |
 | Target | QNX 8.0 x86_64 guest in QEMU (also builds for aarch64le) |
-| Headline | 3 unmodified QNX samples run on simulated BNO055, SHT3x and MCP3008; 16 of 16 fault rows as expected ([results](docs/RESULTS.md)) |
+| Headline | Two DDK drivers that find a virtio I2C or SPI controller on PCI, run its queues in DMA memory and take its interrupts; 3 unmodified QNX samples run through them on simulated BNO055, SHT3x and MCP3008; 16 of 16 fault rows as expected, and a lost interrupt found by the matrix, traced to the PCI routing and fixed ([results](docs/RESULTS.md)) |
 
 [For judges](#for-judges) · [The patch panel](#the-patch-panel) · [Run it](#build-and-run) ·
 [How it works](#how-it-works) · [Evidence](#evidence)
@@ -57,7 +57,8 @@ software center's package metadata lists a block driver, a console driver and a 
 No public QNX port of a virtio I2C or SPI driver was found.
 
 Patchbay fills both: the drivers are ordinary DDK drivers a QNX guest can use on any hypervisor that offers these
-devices, and the back end gives a student the chips.
+devices, and the back end gives a student the chips. The chips live outside the guest, so every transfer crosses the
+layers it crosses on a hypervisor: the PCI device, a split virtqueue in DMA memory, an interrupt and the back end.
 
 ## The patch panel
 
