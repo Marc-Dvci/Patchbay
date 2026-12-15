@@ -16,6 +16,13 @@
 with a back end that simulates real chips and parts, so 24 of QNX's own sample programs run unmodified in a VM, with
 no board.**
 
+Modelling the chips from their data sheets turned up two defects in QNX's own samples. The
+ICM-20948 sample never leaves the ±2 g range it means to change, so it reads gravity as 19.6 m/s²; the
+rotary-encoder sample counts turns in one direction only. Each fix is a few lines, and both ran on the bench: gravity
+9.8 m/s², turns counted both ways ([results](docs/RESULTS.md#two-defects-in-qnxs-samples-found-while-modelling-their-chips)).
+The fault matrix also found a lost interrupt in Patchbay's own SPI driver, traced to the PCI server and the firmware
+disagreeing on the IRQ line, and fixed.
+
 [![The patch panel replaying a recorded session: QNX's BNO055 sample runs in the guest, the BNO055's cord is pulled, its transfers turn to "no acknowledge" and the sample prints Input/output errors, then the cord goes back in](docs/panel.gif)](docs/panel-1440.png)
 
 > [!TIP]
@@ -28,7 +35,9 @@ no board.**
 | Track | Low-level Software (device drivers with the QNX DDK) |
 | Built with | QNX SDP 8.0 (`qcc`, `libi2c-master.a`, `libio-spi.a`, `libpci`, resource manager framework), QEMU 11.1.3 vhost-user, Python 3.12 |
 | Target | QNX 8.0 x86_64 guest in QEMU (also builds for aarch64le) |
-| Headline | Two defects found in QNX's own samples by modelling their chips, each fixed and the fix run on the bench: the ICM-20948 sample read gravity as 19.6 m/s² (9.8 with the fix), the rotary-encoder sample counted turns one way only ([results](docs/RESULTS.md#two-defects-in-qnxs-samples-found-while-modelling-their-chips)); a lost interrupt traced to the PCI routing and fixed; three drivers that find a virtio I2C, SPI or GPIO controller on PCI, run its queues in DMA memory and take its interrupts; 24 unmodified QNX sample programs run through them, every I2C and SPI program in QNX's repository and every GPIO program that uses levels and edges; 16 of 16 fault rows as expected |
+| What it is | Three QNX drivers that find a virtio I2C, SPI or GPIO controller on PCI, run its queues in DMA memory and take its interrupts, and a back end with 10 chip models and 10 GPIO parts |
+| What runs | 24 of QNX's sample programs, unmodified: every I2C and SPI program in QNX's repository and every GPIO program that uses levels and edges ([one file per program](docs/results/samples/summary.md)) |
+| What it proved | Two defects in QNX's samples, each fixed and the fix run on the bench; 16 of 16 fault rows as expected; a lost interrupt root-caused ([results](docs/RESULTS.md)) |
 
 [For judges](#for-judges) · [The patch panel](#the-patch-panel) · [Run it](#build-and-run) ·
 [How it works](#how-it-works) · [Evidence](#evidence)
