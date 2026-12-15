@@ -28,7 +28,7 @@ no board.**
 | Track | Low-level Software (device drivers with the QNX DDK) |
 | Built with | QNX SDP 8.0 (`qcc`, `libi2c-master.a`, `libio-spi.a`, `libpci`, resource manager framework), QEMU 11.1.3 vhost-user, Python 3.12 |
 | Target | QNX 8.0 x86_64 guest in QEMU (also builds for aarch64le) |
-| Headline | Three drivers that find a virtio I2C, SPI or GPIO controller on PCI, run its queues in DMA memory and take its interrupts; 24 unmodified QNX sample programs run through them: every I2C and SPI program in QNX's repository, and every GPIO program that uses levels and edges, on 10 chip models and 10 GPIO parts; 16 of 16 fault rows as expected; two defects found in QNX's samples while modelling their chips ([results](docs/RESULTS.md)) |
+| Headline | Two defects found in QNX's own samples by modelling their chips, each fixed and the fix run on the bench: the ICM-20948 sample read gravity as 19.6 m/s² (9.8 with the fix), the rotary-encoder sample counted turns one way only ([results](docs/RESULTS.md#two-defects-in-qnxs-samples-found-while-modelling-their-chips)); a lost interrupt traced to the PCI routing and fixed; three drivers that find a virtio I2C, SPI or GPIO controller on PCI, run its queues in DMA memory and take its interrupts; 24 unmodified QNX sample programs run through them, every I2C and SPI program in QNX's repository and every GPIO program that uses levels and edges; 16 of 16 fault rows as expected |
 
 [For judges](#for-judges) · [The patch panel](#the-patch-panel) · [Run it](#build-and-run) ·
 [How it works](#how-it-works) · [Evidence](#evidence)
@@ -149,7 +149,7 @@ All figures and their commands are in [`docs/RESULTS.md`](docs/RESULTS.md). In s
 | Claim | Command | Test or file |
 |---|---|---|
 | 24 QNX sample programs run unmodified: 12 I2C, 3 SPI, 9 GPIO | `python3 scripts/samples.py` | [`docs/results/samples/`](docs/results/samples/summary.md) |
-| Two defects in QNX's samples (ICM-20948 full scale, rotary encoder direction) | `python3 scripts/samples.py` | [RESULTS](docs/RESULTS.md#two-defects-in-qnxs-samples-found-while-modelling-their-chips) |
+| Two defects in QNX's samples (ICM-20948 full scale, rotary encoder direction), each fixed and the fix run on the bench | `python3 scripts/samples.py` | [RESULTS](docs/RESULTS.md#two-defects-in-qnxs-samples-found-while-modelling-their-chips), [patch](docs/results/upstream/0001-icm20948-full-scale-rotary-encoder-both-directions.patch) |
 | 16 of 16 fault rows behave as expected; after each of the 15 fault rows the driver is still running and the next transfer succeeds | `python3 scripts/fault_matrix.py` | `docs/results/fault_matrix.md` |
 | The C ring and framing agree with an independent Python device | `scripts/host_tests.sh` | `tests/cross/` |
 | A recorded panel session from a real guest replays with no QNX | `python3 -m patchbay panel --recorded` | `tests/unit/test_panel.py` |

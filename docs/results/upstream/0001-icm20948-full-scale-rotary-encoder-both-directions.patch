@@ -1,0 +1,79 @@
+From 0d351657662647d4bad02b06a1cc153f5119054e Mon Sep 17 00:00:00 2001
+From: Marc Donovici <azerty10997@gmail.com>
+Date: Tue, 15 Dec 2026 04:06:43 +0100
+Subject: [PATCH] imu-icm20948: select +-4 g and +-500 dps; rotary-encoder:
+ count turns both ways
+
+---
+ imu-icm20948/c/src/imu-icm-20948.c    |  4 ++--
+ rotary-encoder/c/src/rotary-encoder.c | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/imu-icm20948/c/src/imu-icm-20948.c b/imu-icm20948/c/src/imu-icm-20948.c
+index bdf5741..61d963c 100644
+--- a/imu-icm20948/c/src/imu-icm-20948.c
++++ b/imu-icm20948/c/src/imu-icm-20948.c
+@@ -177,13 +177,13 @@ static int icm20948_init(void)
+         return rc;
+     }
+     // Set accelerometer to ±4g
+-    rc = icm20948_write_reg(ACCEL_CONFIG, 0x01);
++    rc = icm20948_write_reg(ACCEL_CONFIG, 0x03);  // FS_SEL (bits 2:1) = 01 for +-4g, FCHOICE (bit 0) = 1
+     if (rc != I2C_SUCCESS) {
+         fprintf(stderr, "ERROR: Could not write ACCEL_CONFIG\n");
+         return rc;
+     }
+     // Set gyroscope to ±500 dps
+-    rc = icm20948_write_reg(GYRO_CONFIG_1, 0x01);
++    rc = icm20948_write_reg(GYRO_CONFIG_1, 0x03);  // FS_SEL (bits 2:1) = 01 for +-500 dps, FCHOICE (bit 0) = 1
+     if (rc != I2C_SUCCESS) {
+         fprintf(stderr, "ERROR: Could not write GYRO_CONFIG_1\n");
+         return rc;
+diff --git a/rotary-encoder/c/src/rotary-encoder.c b/rotary-encoder/c/src/rotary-encoder.c
+index 984dd59..8419655 100644
+--- a/rotary-encoder/c/src/rotary-encoder.c
++++ b/rotary-encoder/c/src/rotary-encoder.c
+@@ -62,8 +62,8 @@
+      return true;
+  }
+  
+- // Configure a GPIO pin for input with pull-up and optional event detection
+- static bool init_input(int gpio_pin, int event_id) {
++ // Configure a GPIO pin for input with pull-up and optional event detection on the given edges
++ static bool init_input(int gpio_pin, int event_id, unsigned edges) {
+      if (rpi_gpio_setup_pull(gpio_pin, GPIO_IN, GPIO_PUD_UP))
+      {
+          perror("rpi_gpio_setup_pull");
+@@ -73,7 +73,7 @@
+      // Set up event detection only if a valid event_id is provided
+      if (event_id >= 0)
+      {
+-         if (rpi_gpio_add_event_detect(gpio_pin, coid, GPIO_FALLING, event_id))
++         if (rpi_gpio_add_event_detect(gpio_pin, coid, edges, event_id))
+          {
+              perror("rpi_gpio_add_event_detect");
+              return false;
+@@ -133,17 +133,17 @@
+      }
+  
+      // Initialize rotary encoder and button pins
+-     if (!init_input(CLK_GPIO, EVENT_ROTARY_CLK))
++     if (!init_input(CLK_GPIO, EVENT_ROTARY_CLK, GPIO_RISING | GPIO_FALLING))
+      {
+          return EXIT_FAILURE;
+      }
+  
+-     if (!init_input(DT_GPIO, EVENT_ROTARY_DT))
++     if (!init_input(DT_GPIO, EVENT_ROTARY_DT, GPIO_FALLING))
+      {
+          return EXIT_FAILURE;
+      }
+  
+-     if (!init_input(SW_GPIO, EVENT_BUTTON))
++     if (!init_input(SW_GPIO, EVENT_BUTTON, GPIO_FALLING))
+      {
+          return EXIT_FAILURE;
+      }
+-- 
+2.41.0.windows.3
+

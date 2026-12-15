@@ -94,12 +94,18 @@ buffer returned invalid when the type is set to none.
   8192 LSB/g and 65.5 LSB/dps. In the ICM-20948, bit 0 of both registers is FCHOICE and the full-scale select is bits
   2:1, and 0x01 is ACCEL_CONFIG's reset value: the chip stays at ±2 g and ±250 dps. On a level board the sample
   printed a gravity offset of `Z=+19.606 m/s^2`
-  ([output](results/samples/imu-icm-20948.txt)). Writing 0x03 to both registers gives the ranges the comments name.
+  ([output](results/samples/imu-icm-20948.txt)). Writing 0x03 to both registers gives the ranges the comments name: on the
+  same bench the fixed program printed `Z= +9.806 m/s^2` ([output](results/upstream/imu-icm-20948-fixed.txt)).
 - **`rotary-encoder` counts turns in one direction only.** It asks for falling edges on CLK and DT and counts a step
   when CLK reads low after it last read high, updating that last reading only when an event arrives. In the direction
   where CLK leads, CLK has always fallen by the time an event arrives, so it never reads high again and those turns
   are not counted. In the run, three turns one way printed `Rotated to 1`, `2`, `3`, and three turns back printed
-  nothing ([output](results/samples/rotary-encoder.txt)). Asking for both edges on CLK lets it see CLK return high.
+  nothing ([output](results/samples/rotary-encoder.txt)). Asking for both edges on CLK lets it see CLK return high:
+  with the same knob schedule the fixed program printed `Rotated to 1`, `2`, `3`, `2`, `1`, `0`
+  ([fixed](results/upstream/rotary-encoder-fixed.txt), [unmodified](results/upstream/rotary-encoder-unmodified.txt)).
+
+Both fixes are one patch on the pinned commit, 8 lines changed:
+[`results/upstream/0001-icm20948-full-scale-rotary-encoder-both-directions.patch`](results/upstream/0001-icm20948-full-scale-rotary-encoder-both-directions.patch).
 
 ## Fault matrix
 
