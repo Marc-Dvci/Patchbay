@@ -1,0 +1,131 @@
+# led-button
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/led-button, unmodified, at the pinned commit
+Command in the guest: led-button
+Bench: gpio, GPIO header wired for led-button
+Ran for 15 s in QEMU (TCG); state read at 14 s
+
+## What the program printed
+
+```
+Terminated
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "led-button",
+ "parts": {
+  "button": {
+   "pressed": false
+  },
+  "led": {
+   "on": false,
+   "transitions": 10,
+   "changed_at": 16716.032667069
+  }
+ },
+ "lines": {
+  "5": {
+   "dir": "out",
+   "level": 0
+  },
+  "6": {
+   "dir": "out",
+   "level": 1
+  },
+  "12": {
+   "dir": "in",
+   "level": 0
+  },
+  "13": {
+   "dir": "out",
+   "level": 1
+  },
+  "16": {
+   "dir": "out",
+   "level": 0
+  },
+  "17": {
+   "dir": "out",
+   "level": 1
+  },
+  "18": {
+   "dir": "out",
+   "level": 1
+  },
+  "19": {
+   "dir": "out",
+   "level": 0
+  },
+  "20": {
+   "dir": "in",
+   "level": 1
+  },
+  "21": {
+   "dir": "in",
+   "level": 0
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "23": {
+   "dir": "out",
+   "level": 0
+  },
+  "24": {
+   "dir": "out",
+   "level": 1
+  },
+  "25": {
+   "dir": "out",
+   "level": 1
+  },
+  "26": {
+   "dir": "out",
+   "level": 1
+  },
+  "27": {
+   "dir": "out",
+   "level": 0
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (25; first and last 15)
+
+```
+GPIO20 SET_DIRECTION in
+GPIO20 SET_IRQ_TYPE both edges
+GPIO16 SET_DIRECTION out
+GPIO16 SET_VALUE 0
+GPIO20 interrupt (both edges), level 0
+GPIO16 SET_VALUE 1
+GPIO20 interrupt (both edges), level 1
+GPIO16 SET_VALUE 0
+GPIO20 interrupt (both edges), level 0
+GPIO16 SET_VALUE 1
+GPIO20 interrupt (both edges), level 1
+GPIO16 SET_VALUE 0
+GPIO20 interrupt (both edges), level 0
+GPIO16 SET_VALUE 1
+GPIO20 interrupt (both edges), level 1
+GPIO20 interrupt (both edges), level 1
+GPIO16 SET_VALUE 0
+GPIO20 interrupt (both edges), level 0
+GPIO16 SET_VALUE 1
+GPIO20 interrupt (both edges), level 1
+GPIO16 SET_VALUE 0
+GPIO20 interrupt (both edges), level 0
+GPIO16 SET_VALUE 1
+GPIO20 interrupt (both edges), level 1
+GPIO16 SET_VALUE 0
+GPIO20 interrupt (both edges), level 0
+GPIO16 SET_VALUE 1
+GPIO20 interrupt (both edges), level 1
+GPIO16 SET_VALUE 0
+GPIO20 SET_IRQ_TYPE none
+```

@@ -1,0 +1,112 @@
+# sn3218a-rgb-led
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/sn3218a-rgb-led, unmodified, at the pinned commit
+Command in the guest: sn3218a-rgb-led
+Bench: i2c
+Ran for 8 s in QEMU (TCG); state read at 7 s
+
+## What the program printed
+
+```
+=== SN3218 LED Driver Demo ===
+SN3218 initialization complete.
+Check that LED0..LED5 each show a unique color.
+Terminated
+```
+
+## What the bench showed (SN3218A@0x54)
+
+```json
+{
+ "shutdown": false,
+ "outputs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "leds": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "latched_at": 16526.123646144
+}
+```
+
+## Bus transactions the back end decoded (138; first and last 15)
+
+```
+SN3218A reset
+SN3218A normal operation
+SN3218A enable OUT1-6
+SN3218A enable OUT7-12
+SN3218A enable OUT13-18
+SN3218A PWM OUT1 = 0
+SN3218A PWM OUT2 = 0
+SN3218A PWM OUT3 = 0
+SN3218A PWM OUT4 = 0
+SN3218A PWM OUT5 = 0
+SN3218A PWM OUT6 = 0
+SN3218A PWM OUT7 = 0
+SN3218A PWM OUT8 = 0
+SN3218A PWM OUT9 = 0
+SN3218A PWM OUT10 = 0
+...
+SN3218A PWM OUT5 = 0
+SN3218A PWM OUT6 = 0
+SN3218A PWM OUT7 = 255
+SN3218A PWM OUT8 = 0
+SN3218A PWM OUT9 = 0
+SN3218A PWM OUT10 = 255
+SN3218A PWM OUT11 = 0
+SN3218A PWM OUT12 = 0
+SN3218A PWM OUT13 = 255
+SN3218A PWM OUT14 = 0
+SN3218A PWM OUT15 = 0
+SN3218A PWM OUT16 = 255
+SN3218A PWM OUT17 = 0
+SN3218A PWM OUT18 = 0
+SN3218A update
+```

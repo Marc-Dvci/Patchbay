@@ -1,12 +1,34 @@
-# Patchbay: the two drivers, their SPI configuration, and QNX's sample programs built unmodified from upstream.
+# Patchbay: the three drivers, their SPI configuration, and QNX's sample programs built unmodified from upstream.
 [uid=0 gid=0 perms=755] bin/i2c-virtio=__PB_DRIVERS__/i2c-virtio
 [uid=0 gid=0 perms=755] bin/spi-virtio=__PB_DRIVERS__/spi-virtio
+[uid=0 gid=0 perms=755] bin/gpio-virtio=__PB_DRIVERS__/gpio-virtio
 [uid=0 gid=0 perms=755] bin/pbprobe=__PB_DRIVERS__/pbprobe
 [uid=0 gid=0 perms=644] etc/spi-virtio.conf=__PB_IMAGE__/spi-virtio.conf
 [uid=0 gid=0 perms=755] bin/patchbay-start=__PB_IMAGE__/patchbay-start.sh
 [uid=0 gid=0 perms=755] bin/imu-bno055=__PB_SAMPLES__/imu-bno055
 [uid=0 gid=0 perms=755] bin/temp-humidity-sht3x=__PB_SAMPLES__/temp-humidity-sht3x
 [uid=0 gid=0 perms=755] bin/mcp-3008-joystick=__PB_SAMPLES__/mcp-3008-joystick
+[uid=0 gid=0 perms=755] bin/imu-icm-20948=__PB_SAMPLES__/imu-icm-20948
+[uid=0 gid=0 perms=755] bin/lcd-1602=__PB_SAMPLES__/lcd-1602
+[uid=0 gid=0 perms=755] bin/light-sensor-bh-1750=__PB_SAMPLES__/light-sensor-bh-1750
+[uid=0 gid=0 perms=755] bin/sn3218a-rgb-led=__PB_SAMPLES__/sn3218a-rgb-led
+[uid=0 gid=0 perms=755] bin/pca9685-servo-controller=__PB_SAMPLES__/pca9685-servo-controller
+[uid=0 gid=0 perms=755] bin/adafruit-dc-motor-test=__PB_SAMPLES__/adafruit-dc-motor-test
+[uid=0 gid=0 perms=755] bin/adafruit-stepper-test=__PB_SAMPLES__/adafruit-stepper-test
+[uid=0 gid=0 perms=755] bin/pcf8591-10kpot=__PB_SAMPLES__/pcf8591-10kpot
+[uid=0 gid=0 perms=755] bin/pcf8591-10kpot-led-control=__PB_SAMPLES__/pcf8591-10kpot-led-control
+[uid=0 gid=0 perms=755] bin/pcf8591-ggboard=__PB_SAMPLES__/pcf8591-ggboard
+[uid=0 gid=0 perms=755] bin/led-max7219-matrix-8x8=__PB_SAMPLES__/led-max7219-matrix-8x8
+[uid=0 gid=0 perms=755] bin/joystick-matrix-game=__PB_SAMPLES__/joystick-matrix-game
+[uid=0 gid=0 perms=755] bin/led-blink=__PB_SAMPLES__/led-blink
+[uid=0 gid=0 perms=755] bin/led-rgb=__PB_SAMPLES__/led-rgb
+[uid=0 gid=0 perms=755] bin/7-segment-display=__PB_SAMPLES__/7-segment-display
+[uid=0 gid=0 perms=755] bin/4-digit-7-segment-display=__PB_SAMPLES__/4-digit-7-segment-display
+[uid=0 gid=0 perms=755] bin/keypad-numeric=__PB_SAMPLES__/keypad-numeric
+[uid=0 gid=0 perms=755] bin/pir-sensor=__PB_SAMPLES__/pir-sensor
+[uid=0 gid=0 perms=755] bin/led-button=__PB_SAMPLES__/led-button
+[uid=0 gid=0 perms=755] bin/electromagnet-relay=__PB_SAMPLES__/electromagnet-relay
+[uid=0 gid=0 perms=755] bin/rotary-encoder=__PB_SAMPLES__/rotary-encoder
 [uid=0 gid=0 perms=755] bin/pci-tool=usr/sbin/pci-tool
 # This OpenSSH runs a separate sshd-auth for each login; post_start.custom links it where sshd looks for it.
 [uid=0 gid=0 perms=755] bin/sshd-auth=usr/libexec/sshd-auth

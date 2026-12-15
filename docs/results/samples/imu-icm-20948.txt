@@ -1,0 +1,124 @@
+# imu-icm-20948
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/imu-icm20948, unmodified, at the pinned commit
+Command in the guest: imu-icm-20948
+Bench: i2c
+Ran for 8 s in QEMU (TCG); state read at 7 s
+
+## What the program printed
+
+```
+=== SparkFun ICM‑20948 Demo (IMU) ===
+ICM‑20948 WHO_AM_I = 0xEA (expected 0xEA)
+ICM‑20948 initialization complete.
+Calibrating IMU... please keep the sensor completely still.
+Calibration complete:
+  Accel offsets: X= +0.001 m/s^2, Y= +0.001 m/s^2, Z=+19.606 m/s^2
+  Gyro offsets:  X=  +0.03 dps, Y=  +0.00 dps, Z=  -0.01 dps
+Time:  0.60 ms | ACCEL: X=  0.049 m/s^2, Y= -0.022 m/s^2, Z= -0.045 m/s^2 | GYRO: X= -0.02 dps, Y= -0.02 dps, Z=  0.02 dps
+Time:  0.53 ms | ACCEL: X=  0.044 m/s^2, Y= -0.019 m/s^2, Z= -0.041 m/s^2 | GYRO: X=  0.00 dps, Y=  0.00 dps, Z=  0.01 dps
+Time:  0.50 ms | ACCEL: X=  0.039 m/s^2, Y= -0.017 m/s^2, Z= -0.033 m/s^2 | GYRO: X=  0.01 dps, Y= -0.00 dps, Z=  0.02 dps
+Time:  0.60 ms | ACCEL: X=  0.035 m/s^2, Y= -0.021 m/s^2, Z= -0.027 m/s^2 | GYRO: X=  0.01 dps, Y= -0.00 dps, Z=  0.04 dps
+Time:  0.50 ms | ACCEL: X=  0.030 m/s^2, Y= -0.013 m/s^2, Z= -0.025 m/s^2 | GYRO: X=  0.02 dps, Y= -0.02 dps, Z=  0.04 dps
+Time:  0.51 ms | ACCEL: X=  0.032 m/s^2, Y= -0.009 m/s^2, Z= -0.019 m/s^2 | GYRO: X=  0.02 dps, Y= -0.01 dps, Z=  0.04 dps
+Time:  0.56 ms | ACCEL: X=  0.029 m/s^2, Y= -0.010 m/s^2, Z= -0.020 m/s^2 | GYRO: X=  0.03 dps, Y=  0.01 dps, Z=  0.02 dps
+Time:  0.57 ms | ACCEL: X=  0.031 m/s^2, Y= -0.010 m/s^2, Z= -0.013 m/s^2 | GYRO: X=  0.03 dps, Y=  0.03 dps, Z=  0.04 dps
+Time:  0.52 ms | ACCEL: X=  0.031 m/s^2, Y= -0.006 m/s^2, Z= -0.009 m/s^2 | GYRO: X=  0.03 dps, Y=  0.01 dps, Z=  0.03 dps
+Time:  0.57 ms | ACCEL: X=  0.029 m/s^2, Y= -0.007 m/s^2, Z= -0.011 m/s^2 | GYRO: X=  0.01 dps, Y=  0.03 dps, Z=  0.04 dps
+Time:  0.58 ms | ACCEL: X=  0.027 m/s^2, Y= -0.010 m/s^2, Z= -0.011 m/s^2 | GYRO: X= -0.00 dps, Y=  0.04 dps, Z=  0.04 dps
+Time:  0.53 ms | ACCEL: X=  0.027 m/s^2, Y= -0.010 m/s^2, Z= -0.014 m/s^2 | GYRO: X= -0.01 dps, Y=  0.02 dps, Z=  0.04 dps
+Time:  0.40 ms | ACCEL: X=  0.019 m/s^2, Y= -0.010 m/s^2, Z= -0.016 m/s^2 | GYRO: X= -0.01 dps, Y=  0.01 dps, Z=  0.04 dps
+Time:  0.54 ms | ACCEL: X=  0.018 m/s^2, Y= -0.012 m/s^2, Z= -0.010 m/s^2 | GYRO: X= -0.01 dps, Y=  0.02 dps, Z=  0.02 dps
+Time:  0.46 ms | ACCEL: X=  0.021 m/s^2, Y= -0.009 m/s^2, Z= -0.007 m/s^2 | GYRO: X= -0.01 dps, Y=  0.03 dps, Z=  0.01 dps
+Time:  0.51 ms | ACCEL: X=  0.013 m/s^2, Y= -0.007 m/s^2, Z= -0.010 m/s^2 | GYRO: X= -0.02 dps, Y=  0.04 dps, Z=  0.02 dps
+Time:  0.46 ms | ACCEL: X=  0.015 m/s^2, Y= -0.006 m/s^2, Z= -0.012 m/s^2 | GYRO: X= -0.03 dps, Y=  0.04 dps, Z=  0.03 dps
+Time:  0.61 ms | ACCEL: X=  0.014 m/s^2, Y= -0.001 m/s^2, Z= -0.014 m/s^2 | GYRO: X= -0.01 dps, Y=  0.05 dps, Z=  0.04 dps
+Time:  0.69 ms | ACCEL: X=  0.013 m/s^2, Y=  0.002 m/s^2, Z= -0.018 m/s^2 | GYRO: X= -0.02 dps, Y=  0.03 dps, Z=  0.05 dps
+Time:  0.61 ms | ACCEL: X=  0.012 m/s^2, Y=  0.006 m/s^2, Z= -0.018 m/s^2 | GYRO: X= -0.00 dps, Y=  0.03 dps, Z=  0.06 dps
+Time:  0.49 ms | ACCEL: X=  0.015 m/s^2, Y=  0.006 m/s^2, Z= -0.010 m/s^2 | GYRO: X=  0.00 dps, Y=  0.01 dps, Z=  0.07 dps
+Time:  0.42 ms | ACCEL: X=  0.013 m/s^2, Y=  0.011 m/s^2, Z= -0.010 m/s^2 | GYRO: X= -0.01 dps, Y=  0.03 dps, Z=  0.07 dps
+Time:  0.46 ms | ACCEL: X=  0.010 m/s^2, Y=  0.011 m/s^2, Z= -0.006 m/s^2 | GYRO: X=  0.00 dps, Y=  0.04 dps, Z=  0.05 dps
+Time:  0.63 ms | ACCEL: X=  0.010 m/s^2, Y=  0.007 m/s^2, Z= -0.003 m/s^2 | GYRO: X= -0.01 dps, Y=  0.02 dps, Z=  0.06 dps
+Time:  0.45 ms | ACCEL: X=  0.014 m/s^2, Y=  0.010 m/s^2, Z=  0.002 m/s^2 | GYRO: X= -0.01 dps, Y=  0.02 dps, Z=  0.07 dps
+Time:  0.45 ms | ACCEL: X=  0.008 m/s^2, Y=  0.009 m/s^2, Z=  0.007 m/s^2 | GYRO: X= -0.03 dps, Y=  0.01 dps, Z=  0.05 dps
+Time:  0.38 ms | ACCEL: X=  0.002 m/s^2, Y=  0.005 m/s^2, Z=  0.011 m/s^2 | GYRO: X= -0.01 dps, Y= -0.00 dps, Z=  0.05 dps
+Time:  0.69 ms | ACCEL: X= -0.004 m/s^2, Y=  0.001 m/s^2, Z=  0.016 m/s^2 | GYRO: X= -0.00 dps, Y= -0.02 dps, Z=  0.06 dps
+Time:  0.67 ms | ACCEL: X= -0.005 m/s^2, Y=  0.005 m/s^2, Z=  0.017 m/s^2 | GYRO: X= -0.02 dps, Y= -0.02 dps, Z=  0.04 dps
+Time:  0.54 ms | ACCEL: X= -0.010 m/s^2, Y=  0.005 m/s^2, Z=  0.022 m/s^2 | GYRO: X= -0.00 dps, Y= -0.01 dps, Z=  0.03 dps
+Time:  0.49 ms | ACCEL: X= -0.004 m/s^2, Y=  0.003 m/s^2, Z=  0.024 m/s^2 | GYRO: X= -0.01 dps, Y= -0.01 dps, Z=  0.04 dps
+Time:  0.57 ms | ACCEL: X= -0.001 m/s^2, Y=  0.003 m/s^2, Z=  0.019 m/s^2 | GYRO: X= -0.03 dps, Y= -0.02 dps, Z=  0.05 dps
+Time:  0.48 ms | ACCEL: X= -0.004 m/s^2, Y=  0.007 m/s^2, Z=  0.016 m/s^2 | GYRO: X= -0.04 dps, Y= -0.03 dps, Z=  0.06 dps
+Time:  0.62 ms | ACCEL: X= -0.005 m/s^2, Y=  0.000 m/s^2, Z=  0.012 m/s^2 | GYRO: X= -0.05 dps, Y= -0.04 dps, Z=  0.04 dps
+Time:  0.69 ms | ACCEL: X= -0.008 m/s^2, Y=  0.004 m/s^2, Z=  0.007 m/s^2 | GYRO: X= -0.06 dps, Y= -0.02 dps, Z=  0.03 dps
+Time:  0.52 ms | ACCEL: X= -0.006 m/s^2, Y=  0.008 m/s^2, Z=  0.006 m/s^2 | GYRO: X= -0.06 dps, Y= -0.02 dps, Z=  0.05 dps
+Time:  0.53 ms | ACCEL: X= -0.009 m/s^2, Y=  0.001 m/s^2, Z=  0.009 m/s^2 | GYRO: X= -0.07 dps, Y= -0.02 dps, Z=  0.04 dps
+Time:  0.48 ms | ACCEL: X= -0.011 m/s^2, Y= -0.002 m/s^2, Z=  0.010 m/s^2 | GYRO: X= -0.07 dps, Y=  0.00 dps, Z=  0.04 dps
+Time:  0.71 ms | ACCEL: X= -0.006 m/s^2, Y= -0.002 m/s^2, Z=  0.009 m/s^2 | GYRO: X= -0.05 dps, Y= -0.01 dps, Z=  0.03 dps
+Time:  0.68 ms | ACCEL: X= -0.010 m/s^2, Y= -0.006 m/s^2, Z=  0.004 m/s^2 | GYRO: X= -0.04 dps, Y=  0.01 dps, Z=  0.04 dps
+Time:  0.86 ms | ACCEL: X= -0.012 m/s^2, Y= -0.007 m/s^2, Z=  0.000 m/s^2 | GYRO: X= -0.05 dps, Y= -0.01 dps, Z=  0.03 dps
+Time:  0.88 ms | ACCEL: X= -0.009 m/s^2, Y= -0.007 m/s^2, Z= -0.001 m/s^2 | GYRO: X= -0.05 dps, Y= -0.01 dps, Z=  0.01 dps
+Time:  0.69 ms | ACCEL: X= -0.012 m/s^2, Y= -0.005 m/s^2, Z=  0.001 m/s^2 | GYRO: X= -0.05 dps, Y= -0.00 dps, Z=  0.00 dps
+Time:  0.75 ms | ACCEL: X= -0.006 m/s^2, Y= -0.006 m/s^2, Z=  0.003 m/s^2 | GYRO: X= -0.03 dps, Y=  0.01 dps, Z= -0.01 dps
+Time:  0.55 ms | ACCEL: X= -0.001 m/s^2, Y= -0.003 m/s^2, Z=  0.001 m/s^2 | GYRO: X= -0.02 dps, Y= -0.00 dps, Z= -0.02 dps
+Time:  0.52 ms | ACCEL: X= -0.000 m/s^2, Y= -0.001 m/s^2, Z=  0.002 m/s^2 | GYRO: X= -0.02 dps, Y= -0.01 dps, Z= -0.04 dps
+Time:  0.52 ms | 
+```
+
+## What the bench showed (ICM-20948@0x69)
+
+```json
+{
+ "bank": 0,
+ "sleeping": false,
+ "measuring": true,
+ "accel_fs_g": 2,
+ "gyro_fs_dps": 250,
+ "accel_g": [
+  0.001,
+  0.003,
+  0.998
+ ],
+ "gyro_dps": [
+  0.092,
+  -0.076,
+  0.015
+ ],
+ "temp_c": 24.0
+}
+```
+
+## Bus transactions the back end decoded (449; first and last 15)
+
+```
+ICM-20948 REG_BANK_SEL <- 0x00 (bank 0)
+ICM-20948 bank0 WHO_AM_I = 0xEA
+ICM-20948 bank0 PWR_MGMT_1 <- 0x01
+ICM-20948 bank0 PWR_MGMT_2 <- 0x00
+ICM-20948 REG_BANK_SEL <- 0x20 (bank 2)
+ICM-20948 bank0 reg 0x14 <- 0x01
+ICM-20948 bank0 reg 0x01 <- 0x01
+ICM-20948 REG_BANK_SEL <- 0x00 (bank 0)
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.10 dps, y 0.05 dps, z 0.05 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.06 dps, y 0.06 dps, z -0.01 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.06 dps, y -0.04 dps, z -0.10 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.04 dps, y 0.08 dps, z -0.05 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.08 dps, y -0.08 dps, z -0.05 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.06 dps, y 0.05 dps, z -0.02 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.02 dps, y 0.07 dps, z -0.09 dps
+...
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.06 dps, y -0.06 dps, z -0.02 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.06 dps, y 0.06 dps, z 0.01 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.08 dps, y 0.02 dps, z 0.06 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.01 dps, y 0.08 dps, z 0.07 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.06 dps, y -0.08 dps, z -0.08 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.05 dps, y 0.07 dps, z -0.03 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.01 dps, y 0.02 dps, z 0.02 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.05 dps, y -0.01 dps, z 0.06 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y -0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.01 dps, y -0.04 dps, z -0.08 dps
+ICM-20948 ACCEL_XOUT_H..: x 0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.07 dps, y -0.07 dps, z 0.04 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x -0.08 dps, y 0.07 dps, z -0.05 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.03 dps, y -0.05 dps, z 0.01 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.01 dps, y -0.08 dps, z -0.08 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.08 dps, y 0.00 dps, z 0.06 dps
+ICM-20948 ACCEL_XOUT_H..: x -0.00 g, y 0.00 g, z 1.00 g; GYRO_XOUT_H..: x 0.05 dps, y -0.06 dps, z 0.06 dps
+```

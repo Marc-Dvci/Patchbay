@@ -1,7 +1,9 @@
 QNX patchbay 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
   303124 i2c-virtio -t 1000 
   315413 spi-virtio -c /system/etc/spi-virtio.conf 
-  921625 grep -E virtio 
+  327702 gpio-virtio 
+ 2768921 grep -E virtio 
+/dev/gpio/msg
 /dev/i2c1
 /dev/io-spi/spi0/dev0
 /dev/io-spi/spi0/dev1
@@ -9,6 +11,9 @@ QNX patchbay 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
 		<vendor id - unknown>, <device id - unknown>
 --
 	vid/did: 1af4/106d
+		<vendor id - unknown>, <device id - unknown>
+--
+	vid/did: 1af4/1069
 		<vendor id - unknown>, <device id - unknown>
 --
 	vid/did: 1af4/1000

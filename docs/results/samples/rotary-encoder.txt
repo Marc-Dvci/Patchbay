@@ -1,0 +1,136 @@
+# rotary-encoder
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/rotary-encoder, unmodified, at the pinned commit
+Command in the guest: rotary-encoder
+Bench: gpio, GPIO header wired for rotary-encoder
+Ran for 15 s in QEMU (TCG); state read at 14 s
+
+## What the program printed
+
+```
+Rotated to 1
+Rotated to 2
+Rotated to 3
+Button Pressed
+Rotated to 4
+Rotated to 5
+Rotated to 6
+Button Pressed
+MsgReceivePulse(): Interrupted function call
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "rotary-encoder",
+ "parts": {
+  "rotary": {
+   "position": 0,
+   "pressed": false
+  }
+ },
+ "lines": {
+  "5": {
+   "dir": "out",
+   "level": 0
+  },
+  "6": {
+   "dir": "out",
+   "level": 1
+  },
+  "12": {
+   "dir": "in",
+   "level": 0
+  },
+  "13": {
+   "dir": "out",
+   "level": 1
+  },
+  "16": {
+   "dir": "out",
+   "level": 0
+  },
+  "17": {
+   "dir": "in",
+   "level": 1
+  },
+  "18": {
+   "dir": "in",
+   "level": 1
+  },
+  "19": {
+   "dir": "in",
+   "level": 0
+  },
+  "20": {
+   "dir": "in",
+   "level": 0
+  },
+  "21": {
+   "dir": "in",
+   "level": 0
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "23": {
+   "dir": "out",
+   "level": 0
+  },
+  "24": {
+   "dir": "out",
+   "level": 1
+  },
+  "25": {
+   "dir": "out",
+   "level": 1
+  },
+  "26": {
+   "dir": "out",
+   "level": 1
+  },
+  "27": {
+   "dir": "in",
+   "level": 1
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (35; first and last 15)
+
+```
+GPIO17 SET_DIRECTION in
+GPIO17 SET_IRQ_TYPE falling
+GPIO18 SET_DIRECTION in
+GPIO18 SET_IRQ_TYPE falling
+GPIO27 SET_DIRECTION in
+GPIO27 SET_IRQ_TYPE falling
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+...
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO17 interrupt (falling), level 0
+GPIO18 interrupt (falling), level 0
+GPIO27 interrupt (falling), level 0
+GPIO17 SET_IRQ_TYPE none
+GPIO18 SET_IRQ_TYPE none
+GPIO27 SET_IRQ_TYPE none
+```

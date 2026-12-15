@@ -1,0 +1,82 @@
+# light-sensor-bh-1750
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/light-sensor-bh-1750, unmodified, at the pinned commit
+Command in the guest: light-sensor-bh-1750
+Bench: i2c
+Ran for 5 s in QEMU (TCG); state read at 4 s
+
+## What the program printed
+
+```
+lux: 0
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 368
+lux: 369
+lux: 369
+lux: 369
+lux: 369
+lux: 369
+lux: 369
+lux: 369
+lux: 369
+```
+
+## What the bench showed (BH1750@0x23)
+
+```json
+{
+ "powered": true,
+ "mode": "continuous H-resolution",
+ "lux": 369.1666666666667,
+ "mtreg": 69
+}
+```
+
+## Bus transactions the back end decoded (26; first and last 15)
+
+```
+BH1750 continuous H-resolution
+BH1750 read 0x0000 = 0.0 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BA = 368.3 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+BH1750 read 0x01BB = 369.2 lx
+```

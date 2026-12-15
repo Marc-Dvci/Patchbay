@@ -1,0 +1,78 @@
+# joystick-matrix-game
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/joystick-matrix-game, unmodified, at the pinned commit
+Command in the guest: joystick-matrix-game
+Bench: spi, SPI chip select 0 patched to mcp3008
+Ran for 20 s in QEMU (TCG); state read at 19 s
+
+## What the program printed
+
+```
+Terminated
+```
+
+## What the bench showed (cs1 MAX7219)
+
+```json
+{
+ "rows": [
+  64,
+  6,
+  56,
+  140,
+  4,
+  26,
+  32,
+  128
+ ],
+ "display": [
+  ".#......",
+  ".....##.",
+  "..###...",
+  "#...##..",
+  ".....#..",
+  "...##.#.",
+  "..#.....",
+  "#......."
+ ],
+ "intensity": 8,
+ "shutdown": false,
+ "display_test": false
+}
+```
+
+## Bus transactions the back end decoded (818; first and last 15)
+
+```
+cs1 MAX7219 SHUTDOWN = 0 (shutdown)
+cs1 MAX7219 DISPLAY_TEST = 0 (normal)
+cs1 MAX7219 SCAN_LIMIT = 7
+cs1 MAX7219 DECODE = 0b00000000
+cs1 MAX7219 INTENSITY = 8
+cs1 MAX7219 SHUTDOWN = 1 (normal operation)
+cs1 MAX7219 DIGIT0 = 0b00000000
+cs1 MAX7219 DIGIT1 = 0b00000000
+cs1 MAX7219 DIGIT2 = 0b00000000
+cs1 MAX7219 DIGIT3 = 0b00000000
+cs1 MAX7219 DIGIT4 = 0b00000000
+cs1 MAX7219 DIGIT5 = 0b00000000
+cs1 MAX7219 DIGIT6 = 0b00000000
+cs1 MAX7219 DIGIT7 = 0b00000000
+MCP3008 cs0 CH0 single-ended → 901 (2.90 V)
+...
+MCP3008 cs0 CH1 single-ended → 399 (1.29 V)
+cs1 MAX7219 DIGIT7 = 0b00000000
+cs1 MAX7219 DIGIT6 = 0b10100000
+MCP3008 cs0 CH0 single-ended → 134 (0.43 V)
+MCP3008 cs0 CH1 single-ended → 368 (1.19 V)
+cs1 MAX7219 DIGIT6 = 0b00100000
+cs1 MAX7219 DIGIT5 = 0b10011010
+MCP3008 cs0 CH0 single-ended → 147 (0.47 V)
+MCP3008 cs0 CH1 single-ended → 338 (1.09 V)
+cs1 MAX7219 DIGIT5 = 0b00011010
+cs1 MAX7219 DIGIT4 = 0b10000100
+MCP3008 cs0 CH0 single-ended → 163 (0.53 V)
+MCP3008 cs0 CH1 single-ended → 308 (0.99 V)
+cs1 MAX7219 DIGIT4 = 0b00000100
+cs1 MAX7219 DIGIT3 = 0b10001100
+```

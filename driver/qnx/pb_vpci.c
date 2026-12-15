@@ -228,6 +228,38 @@ static int wait_reset(struct pb_vpci *v)
     return EIO;
 }
 
+/* Queue qi: the largest power of 2 up to both sizes, its ring at mem (DMA address addr), no MSI-X vector. */
+static int setup_queue(struct pb_vpci *v, unsigned qi, struct pb_vq *q, uint8_t *mem, uint64_t addr,
+                       uint16_t max_qsize, volatile uint8_t **notify, char *err, size_t errlen)
+{
+    w16(v->common, CC_Q_SELECT, (uint16_t)qi);
+    uint16_t dev_size = r16(v->common, CC_Q_SIZE);
+    if (dev_size == 0u) {
+        seterr(err, errlen, "queue %u does not exist", qi);
+        return ENODEV;
+    }
+    uint16_t qs = dev_size < max_qsize ? dev_size : max_qsize;
+    while (qs & (qs - 1u)) {
+        qs &= (uint16_t)(qs - 1u);  /* largest power of 2 below */
+    }
+    if (q->size == 0u) {
+        if (pb_vq_init(q, mem, addr, qs) != 0) {
+            seterr(err, errlen, "queue %u of %u entries", qi, qs);
+            return EINVAL;
+        }
+    } else {
+        pb_vq_reset(q);
+    }
+    w16(v->common, CC_Q_SIZE, q->size);
+    w16(v->common, CC_Q_MSIX, NO_VECTOR);
+    w64(v->common, CC_Q_DESC, q->desc_addr);
+    w64(v->common, CC_Q_DRIVER, q->avail_addr);
+    w64(v->common, CC_Q_DEVICE, q->used_addr);
+    w16(v->common, CC_Q_ENABLE, 1);
+    *notify = v->notify_base + (size_t)r16(v->common, CC_Q_NOFF) * v->notify_mult;
+    return EOK;
+}
+
 static int bring_up(struct pb_vpci *v, uint16_t max_qsize, char *err, size_t errlen)
 {
     if (wait_reset(v) != EOK) {
@@ -262,32 +294,15 @@ static int bring_up(struct pb_vpci *v, uint16_t max_qsize, char *err, size_t err
         return ENOTSUP;
     }
 
-    w16(v->common, CC_Q_SELECT, 0);
-    uint16_t dev_size = r16(v->common, CC_Q_SIZE);
-    if (dev_size == 0u) {
-        seterr(err, errlen, "queue 0 does not exist");
-        return ENODEV;
-    }
-    uint16_t qs = dev_size < max_qsize ? dev_size : max_qsize;
-    while (qs & (qs - 1u)) {
-        qs &= (uint16_t)(qs - 1u);  /* largest power of 2 below */
-    }
-    if (v->vq.size == 0u) {
-        if (pb_vq_init(&v->vq, v->dma, v->dma_addr, qs) != 0) {
-            seterr(err, errlen, "queue of %u entries", qs);
-            return EINVAL;
-        }
-    } else {
-        pb_vq_reset(&v->vq);
-    }
-    w16(v->common, CC_Q_SIZE, v->vq.size);
-    w16(v->common, CC_Q_MSIX, NO_VECTOR);
-    w64(v->common, CC_Q_DESC, v->vq.desc_addr);
-    w64(v->common, CC_Q_DRIVER, v->vq.avail_addr);
-    w64(v->common, CC_Q_DEVICE, v->vq.used_addr);
-    w16(v->common, CC_Q_ENABLE, 1);
     w16(v->common, CC_MSIX, NO_VECTOR);
-    v->notify = v->notify_base + (size_t)r16(v->common, CC_Q_NOFF) * v->notify_mult;
+    int rc = setup_queue(v, 0, &v->vq, v->dma, v->dma_addr, max_qsize, &v->notify, err, errlen);
+    if (rc == EOK && v->nq > 1u) {
+        rc = setup_queue(v, 1, &v->vq1, v->dma + v->ring_len, v->dma_addr + v->ring_len, max_qsize, &v->notify1, err,
+                         errlen);
+    }
+    if (rc != EOK) {
+        return rc;
+    }
     st |= S_DRIVER_OK;
     w8(v->common, CC_STATUS, st);
     return EOK;
@@ -397,7 +412,18 @@ static void stop_irq(struct pb_vpci *v)
 int pb_vpci_open(struct pb_vpci *v, uint16_t virtio_id, unsigned index, uint64_t wanted, uint16_t max_qsize,
                  size_t arena_len, char *err, size_t errlen)
 {
+    return pb_vpci_open_n(v, virtio_id, index, wanted, max_qsize, 1, arena_len, err, errlen);
+}
+
+int pb_vpci_open_n(struct pb_vpci *v, uint16_t virtio_id, unsigned index, uint64_t wanted, uint16_t max_qsize,
+                   unsigned nq, size_t arena_len, char *err, size_t errlen)
+{
     memset(v, 0, sizeof(*v));
+    if (nq < 1u || nq > 2u) {
+        seterr(err, errlen, "%u queues: 1 or 2 are supported", nq);
+        return EINVAL;
+    }
+    v->nq = nq;
     v->iid = -1;
     v->chid = -1;
     v->coid = -1;
@@ -432,8 +458,10 @@ int pb_vpci_open(struct pb_vpci *v, uint16_t virtio_id, unsigned index, uint64_t
         pb_vpci_close(v);
         return rc;
     }
-    size_t ring = pb_vq_layout(PB_VQ_MAX, NULL, NULL);
-    ring = (ring + 4095u) & ~(size_t)4095u;
+    size_t one = pb_vq_layout(PB_VQ_MAX, NULL, NULL);
+    one = (one + 4095u) & ~(size_t)4095u;
+    v->ring_len = one;
+    size_t ring = one * nq;
     v->dma_len = ring + ((arena_len + 4095u) & ~(size_t)4095u);
     void *p = mmap(NULL, v->dma_len, PROT_READ | PROT_WRITE, MAP_PHYS | MAP_ANON | MAP_SHARED, NOFD, 0);
     if (p == MAP_FAILED) {
@@ -467,6 +495,61 @@ int pb_vpci_open(struct pb_vpci *v, uint16_t virtio_id, unsigned index, uint64_t
         stop_irq(v);  /* no interrupt: pb_vpci_run polls */
     }
     return EOK;
+}
+
+int pb_vpci_post(struct pb_vpci *v, unsigned q, const struct pb_buf *out, unsigned nout, const struct pb_buf *in,
+                 unsigned nin, uint16_t *head)
+{
+    struct pb_vq *vq = q == 0u ? &v->vq : &v->vq1;
+    volatile uint8_t *bell = q == 0u ? v->notify : v->notify1;
+    if (q >= v->nq || bell == NULL) {
+        return -EINVAL;
+    }
+    int rc = pb_vq_add(vq, out, nout, in, nin, head);
+    if (rc != 0) {
+        return rc;
+    }
+    pb_vq_publish(vq);
+    if (pb_vq_kick_needed(vq)) {
+        w16(bell, 0, (uint16_t)q);
+    }
+    return 0;
+}
+
+int pb_vpci_take(struct pb_vpci *v, unsigned q, uint16_t *head, uint32_t *len)
+{
+    if (q >= v->nq) {
+        return -EIO;
+    }
+    return pb_vq_get_used(q == 0u ? &v->vq : &v->vq1, head, len);
+}
+
+unsigned pb_vpci_irq_seen(struct pb_vpci *v)
+{
+    if (v->iid < 0) {
+        return 0;
+    }
+    pthread_mutex_lock(&v->lock);
+    unsigned n = v->irq_count;
+    pthread_mutex_unlock(&v->lock);
+    return n;
+}
+
+void pb_vpci_wait(struct pb_vpci *v, unsigned seen, uint64_t timeout_ns)
+{
+    if (v->iid < 0) {
+        sleep_us(timeout_ns > 1000000ull ? 1000u : (unsigned)(timeout_ns / 1000u) + 1u);
+        return;
+    }
+    uint64_t wake = now_ns() + timeout_ns;
+    struct timespec abs = { .tv_sec = (time_t)(wake / 1000000000ull), .tv_nsec = (long)(wake % 1000000000ull) };
+    pthread_mutex_lock(&v->lock);
+    while (v->irq_count == seen) {
+        if (pthread_cond_timedwait(&v->cond, &v->lock, &abs) == ETIMEDOUT) {
+            break;
+        }
+    }
+    pthread_mutex_unlock(&v->lock);
 }
 
 int pb_vpci_restart(struct pb_vpci *v)

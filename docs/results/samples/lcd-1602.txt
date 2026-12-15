@@ -1,0 +1,66 @@
+# lcd-1602
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/lcd-1602, unmodified, at the pinned commit
+Command in the guest: lcd-1602
+Bench: i2c
+Ran for 30 s in QEMU (TCG); state read at 12 s
+
+## What the program printed
+
+```
+Terminated
+```
+
+## What the bench showed (LCD1602@0x27)
+
+```json
+{
+ "lines": [
+  "Hello, world!   ",
+  " on QNX!        "
+ ],
+ "backlight": true,
+ "display_on": true,
+ "cursor_on": false,
+ "cursor": [
+  1,
+  16
+ ]
+}
+```
+
+## Bus transactions the back end decoded (7278; first and last 15)
+
+```
+LCD1602 pins 00 30
+LCD1602 E high with RS=0, nibble 0x3, falling edge in a later transfer
+LCD1602 pins 00 30
+LCD1602 pins 00 30
+LCD1602 E high with RS=0, nibble 0x3, falling edge in a later transfer
+LCD1602 pins 00 30
+LCD1602 pins 00 30
+LCD1602 E high with RS=0, nibble 0x3, falling edge in a later transfer
+LCD1602 pins 00 30
+LCD1602 pins 00 20
+LCD1602 E high with RS=0, nibble 0x2, falling edge in a later transfer
+LCD1602 pins 00 20
+LCD1602 backlight off
+LCD1602 E high with RS=0, nibble 0x0, falling edge in a later transfer
+LCD1602 backlight off
+...
+LCD1602 pins 00 89
+LCD1602 E high with RS=1, nibble 0x8, falling edge in a later transfer
+LCD1602 pins 00 89
+LCD1602 pins 00 29
+LCD1602 E high with RS=1, nibble 0x2, falling edge in a later transfer
+LCD1602 pins 00 29
+LCD1602 pins 00 19
+LCD1602 E high with RS=1, nibble 0x1, falling edge in a later transfer
+LCD1602 pins 00 19
+LCD1602 pins 00 29
+LCD1602 E high with RS=1, nibble 0x2, falling edge in a later transfer
+LCD1602 pins 00 29
+LCD1602 pins 00 09
+LCD1602 E high with RS=1, nibble 0x0, falling edge in a later transfer
+LCD1602 pins 00 09
+```

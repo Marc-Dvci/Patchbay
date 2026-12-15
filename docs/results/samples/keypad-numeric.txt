@@ -1,0 +1,143 @@
+# keypad-numeric
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/keypad-numeric, unmodified, at the pinned commit
+Command in the guest: keypad-numeric
+Bench: gpio, GPIO header wired for keypad-numeric
+Ran for 15 s in QEMU (TCG); state read at 14 s
+
+## What the program printed
+
+```
+Keypad ready. Press keys...
+Key Pressed: 1
+Key Pressed: 2
+Key Pressed: 3
+Key Pressed: A
+Key Pressed: 4
+Key Pressed: 5
+Key Pressed: 6
+Key Pressed: B
+Key Pressed: 7
+Key Pressed: 8
+Key Pressed: 9
+Key Pressed: C
+Key Pressed: *
+Key Pressed: 0
+Key Pressed: #
+Terminated
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "keypad-numeric",
+ "parts": {
+  "keypad": {
+   "pressed": []
+  }
+ },
+ "lines": {
+  "5": {
+   "dir": "out",
+   "level": 0
+  },
+  "6": {
+   "dir": "out",
+   "level": 1
+  },
+  "12": {
+   "dir": "in",
+   "level": 1
+  },
+  "13": {
+   "dir": "out",
+   "level": 1
+  },
+  "16": {
+   "dir": "in",
+   "level": 1
+  },
+  "17": {
+   "dir": "out",
+   "level": 1
+  },
+  "18": {
+   "dir": "out",
+   "level": 1
+  },
+  "19": {
+   "dir": "out",
+   "level": 0
+  },
+  "20": {
+   "dir": "in",
+   "level": 1
+  },
+  "21": {
+   "dir": "in",
+   "level": 1
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "23": {
+   "dir": "out",
+   "level": 1
+  },
+  "24": {
+   "dir": "out",
+   "level": 1
+  },
+  "25": {
+   "dir": "out",
+   "level": 1
+  },
+  "26": {
+   "dir": "out",
+   "level": 1
+  },
+  "27": {
+   "dir": "out",
+   "level": 0
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (327; first and last 15)
+
+```
+GPIO18 SET_DIRECTION out
+GPIO18 SET_VALUE 1
+GPIO12 SET_DIRECTION in
+GPIO23 SET_DIRECTION out
+GPIO23 SET_VALUE 1
+GPIO16 SET_DIRECTION in
+GPIO24 SET_DIRECTION out
+GPIO24 SET_VALUE 1
+GPIO20 SET_DIRECTION in
+GPIO25 SET_DIRECTION out
+GPIO25 SET_VALUE 1
+GPIO21 SET_DIRECTION in
+GPIO18 SET_VALUE 0
+GPIO18 SET_VALUE 1
+GPIO23 SET_VALUE 0
+...
+GPIO24 SET_VALUE 0
+GPIO24 SET_VALUE 1
+GPIO25 SET_VALUE 0
+GPIO25 SET_VALUE 1
+GPIO18 SET_VALUE 0
+GPIO18 SET_VALUE 1
+GPIO23 SET_VALUE 0
+GPIO23 SET_VALUE 1
+GPIO24 SET_VALUE 0
+GPIO24 SET_VALUE 1
+GPIO25 SET_VALUE 0
+GPIO25 SET_VALUE 1
+GPIO18 SET_VALUE 0
+GPIO18 SET_VALUE 1
+GPIO23 SET_VALUE 0
+```

@@ -1,0 +1,155 @@
+# imu-bno055
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/adafruit-imu-bno055, unmodified, at the pinned commit
+Command in the guest: imu-bno055
+Bench: i2c
+Ran for 8 s in QEMU (TCG); state read at 7 s
+
+## What the program printed
+
+```
+BOOT MODE: Normal
+BNO055 Chip ID: 0xA0
+INFO: Calibration file not found. Starting manual calibration.
+
+--- Starting Manual Calibration ---
+Please perform the calibration dance until all components are 3:
+1. Gyroscope (GYR): Place on a flat, stable surface.
+2. Accelerometer (ACC): Slowly move to ~6 different stable orientations.
+3. Magnetometer (MAG): Slowly make a large figure-8 motion.
+
+Calibration Status: SYS=0, GYR=0, ACC=0, MAG=0Calibration Status: SYS=0, GYR=0, ACC=0, MAG=0Calibration Status: SYS=0, GYR=0, ACC=0, MAG=0Calibration Status: SYS=0, GYR=0, ACC=0, MAG=0Calibration Status: SYS=0, GYR=0, ACC=0, MAG=0Calibration Status: SYS=1, GYR=1, ACC=1, MAG=1Calibration Status: SYS=1, GYR=1, ACC=1, MAG=1Calibration Status: SYS=1, GYR=1, ACC=1, MAG=1Calibration Status: SYS=1, GYR=1, ACC=1, MAG=1Calibration Status: SYS=1, GYR=1, ACC=1, MAG=1Calibration Status: SYS=2, GYR=2, ACC=2, MAG=2Calibration Status: SYS=2, GYR=2, ACC=2, MAG=2Calibration Status: SYS=2, GYR=2, ACC=2, MAG=2Calibration Status: SYS=2, GYR=2, ACC=2, MAG=2Calibration Status: SYS=2, GYR=2, ACC=2, MAG=2Calibration Status: SYS=3, GYR=3, ACC=3, MAG=3
+Full System Calibration Complete!
+Successfully saved calibration data to bno055_calib.dat
+Setting final operation mode to NDOF...
+
+--- Starting Continuous Data Readout ---
+--------------------------------------------------
+Euler (H,R,P):         191.38,    5.94,    3.63 deg
+Quaternion (W,X,Y,Z):   -0.10,   -0.04,    0.05,    0.99
+Accelerometer (m/s^2):  X=  -0.67, Y=   0.95, Z=   9.73
+Linear Accel (m/s^2):   X=  -0.05, Y=  -0.06, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.62, Y=   1.01, Z=   9.73
+Gyroscope (dps):        X=   3.75, Y=  -1.56, Z=  10.00
+Magnetometer (uT):      X= -18.88, Y=  -0.13, Z= -43.50
+--------------------------------------------------
+Euler (H,R,P):         192.50,    6.31,    3.44 deg
+Quaternion (W,X,Y,Z):   -0.11,   -0.04,    0.05,    0.99
+Accelerometer (m/s^2):  X=  -0.61, Y=   1.01, Z=   9.73
+Linear Accel (m/s^2):   X=  -0.02, Y=  -0.07, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.59, Y=   1.08, Z=   9.73
+Gyroscope (dps):        X=   3.44, Y=  -1.63, Z=  10.00
+Magnetometer (uT):      X= -18.94, Y=   0.00, Z= -43.50
+--------------------------------------------------
+Euler (H,R,P):         193.50,    6.63,    3.31 deg
+Quaternion (W,X,Y,Z):   -0.12,   -0.04,    0.05,    0.99
+Accelerometer (m/s^2):  X=  -0.56, Y=   1.06, Z=   9.72
+Linear Accel (m/s^2):   X=   0.01, Y=  -0.08, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.56, Y=   1.13, Z=   9.72
+Gyroscope (dps):        X=   3.13, Y=  -1.69, Z=  10.00
+Magnetometer (uT):      X= -18.94, Y=   0.13, Z= -43.44
+--------------------------------------------------
+Euler (H,R,P):         194.56,    6.94,    3.13 deg
+Quaternion (W,X,Y,Z):   -0.13,   -0.03,    0.06,    0.99
+Accelerometer (m/s^2):  X=  -0.50, Y=   1.10, Z=   9.72
+Linear Accel (m/s^2):   X=   0.03, Y=  -0.08, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.53, Y=   1.19, Z=   9.72
+Gyroscope (dps):        X=   2.75, Y=  -1.75, Z=  10.00
+Magnetometer (uT):      X= -19.00, Y=   0.25, Z= -43.44
+--------------------------------------------------
+Euler (H,R,P):         195.63,    7.25,    2.94 deg
+Quaternion (W,X,Y,Z):   -0.13,   -0.03,    0.06,    0.99
+Accelerometer (m/s^2):  X=  -0.44, Y=   1.14, Z=   9.72
+Linear Accel (m/s^2):   X=   0.06, Y=  -0.09, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.50, Y=   1.23, Z=   9.72
+Gyroscope (dps):        X=   2.38, Y=  -1.81, Z=  10.00
+Magnetometer (uT):      X= -19.00, Y=   0.50, Z= -43.44
+--------------------------------------------------
+Euler (H,R,P):         196.69,    7.44,    2.69 deg
+Quaternion (W,X,Y,Z):   -0.14,   -0.03,    0.06,    0.99
+Accelerometer (m/s^2):  X=  -0.38, Y=   1.18, Z=   9.71
+Linear Accel (m/s^2):   X=   0.08, Y=  -0.09, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.46, Y=   1.27, Z=   9.71
+Gyroscope (dps):        X=   2.00, Y=  -1.88, Z=  10.00
+Magnetometer (uT):      X= -19.06, Y=   0.69, Z= -43.44
+--------------------------------------------------
+Euler (H,R,P):         197.75,    7.63,    2.50 deg
+Quaternion (W,X,Y,Z):   -0.15,   -0.03,    0.06,    0.99
+Accelerometer (m/s^2):  X=  -0.32, Y=   1.21, Z=   9.71
+Linear Accel (m/s^2):   X=   0.11, Y=  -0.10, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.43, Y=   1.31, Z=   9.71
+Gyroscope (dps):        X=   1.63, Y=  -1.94, Z=  10.00
+Magnetometer (uT):      X= -19.06, Y=   0.94, Z= -43.38
+--------------------------------------------------
+Euler (H,R,P):         198.81,    7.81,    2.31 deg
+Quaternion (W,X,Y,Z):   -0.16,   -0.03,    0.06,    0.98
+Accelerometer (m/s^2):  X=  -0.26, Y=   1.23, Z=   9.71
+Linear Accel (m/s^2):   X=   0.13, Y=  -0.10, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.39, Y=   1.33, Z=   9.71
+Gyroscope (dps):        X=   1.25, Y=  -2.00, Z=  10.00
+Magnetometer (uT):      X= -19.13, Y=   1.19, Z= -43.38
+--------------------------------------------------
+Euler (H,R,P):         199.81,    7.94,    2.13 deg
+Quaternion (W,X,Y,Z):   -0.17,   -0.03,    0.06,    0.98
+Accelerometer (m/s^2):  X=  -0.21, Y=   1.25, Z=   9.71
+Linear Accel (m/s^2):   X=   0.15, Y=  -0.10, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.36, Y=   1.35, Z=   9.71
+Gyroscope (dps):        X=   0.81, Y=  -2.06, Z=  10.00
+Magnetometer (uT):      X= -19.13, Y=   1.50, Z= -43.38
+--------------------------------------------------
+Euler (H,R,P):         200.88,    8.00,    1.88 deg
+Quaternion (W,X,Y,Z):   -0.18,   -0.03,    0.07,    0.98
+Accelerometer (m/s^2):  X=  -0.15, Y=   1.26, Z=   9.71
+Linear Accel (m/s^2):   X=   0.17, Y=  -0.10, Z=   0.00
+Gravity Vector (m/s^2): X=  -0.32, Y=   1.36, Z=   9.71
+Gyroscope (dps):        X=   0.44, Y=  -2.06, Z=  10.00
+Magnetometer (uT):      X= -19.19, Y=   1.88, Z= -43.31
+--------------------------------------------------
+Euler (H,R,P):         201.94,    8.00,    1.69 deg
+Quaternion (W,X,Y,Z):   -0.19,   -0.03,    0.07,    0.98
+Accelerometer (m/s^2):  X=  -0.10, Y=   1.27, Z=   9.71
+Linear Accel (m/s^2):   X=   0.18, Y=  -0.10, Z=   0.00
+Gravity Vector (m/s^2): X=  
+```
+
+## What the bench showed (BNO055@0x28)
+
+```json
+{}
+```
+
+## Bus transactions the back end decoded (408; first and last 15)
+
+```
+BNO055 @0x28 CHIP_ID = 0xA0
+BNO055 @0x28 OPR_MODE ← CONFIGMODE
+BNO055 @0x28 SYS_TRIGGER ← reset (650 ms start-up)
+BNO055 @0x28 OPR_MODE ← NDOF
+BNO055 @0x28 CALIB_STAT sys 0, gyr 0, acc 0, mag 0
+BNO055 @0x28 CALIB_STAT sys 0, gyr 0, acc 0, mag 0
+BNO055 @0x28 CALIB_STAT sys 0, gyr 0, acc 0, mag 0
+BNO055 @0x28 CALIB_STAT sys 0, gyr 0, acc 0, mag 0
+BNO055 @0x28 CALIB_STAT sys 0, gyr 0, acc 0, mag 0
+BNO055 @0x28 CALIB_STAT sys 1, gyr 1, acc 1, mag 1
+BNO055 @0x28 CALIB_STAT sys 1, gyr 1, acc 1, mag 1
+BNO055 @0x28 CALIB_STAT sys 1, gyr 1, acc 1, mag 1
+BNO055 @0x28 CALIB_STAT sys 1, gyr 1, acc 1, mag 1
+BNO055 @0x28 CALIB_STAT sys 1, gyr 1, acc 1, mag 1
+BNO055 @0x28 CALIB_STAT sys 2, gyr 2, acc 2, mag 2
+...
+BNO055 @0x28 QUA_DATA w -0.542, x 0.074, y -0.035, z 0.836
+BNO055 @0x28 EUL_DATA heading 247.25°, roll -8.00°, pitch -4.94°
+BNO055 @0x28 ACC_DATA accel 0.98, -1.41, 9.67 m/s²
+BNO055 @0x28 MAG_DATA mag -12.12, 25.81, -37.88 µT
+BNO055 @0x28 GYR_DATA gyro 0.19, 0.31, 10.00 dps
+BNO055 @0x28 LIA_DATA linear accel 0.13, -0.05, 0.00 m/s²
+BNO055 @0x28 GRV_DATA gravity 0.85, -1.36, 9.67 m/s²
+BNO055 @0x28 QUA_DATA w -0.550, x 0.075, y -0.034, z 0.831
+BNO055 @0x28 EUL_DATA heading 248.31°, roll -7.94°, pitch -4.94°
+BNO055 @0x28 ACC_DATA accel 0.99, -1.41, 9.68 m/s²
+BNO055 @0x28 MAG_DATA mag -11.69, 25.94, -37.94 µT
+BNO055 @0x28 GYR_DATA gyro 0.56, 0.38, 10.00 dps
+BNO055 @0x28 LIA_DATA linear accel 0.15, -0.06, 0.00 m/s²
+BNO055 @0x28 GRV_DATA gravity 0.84, -1.35, 9.68 m/s²
+BNO055 @0x28 QUA_DATA w -0.557, x 0.074, y -0.033, z 0.826
+```

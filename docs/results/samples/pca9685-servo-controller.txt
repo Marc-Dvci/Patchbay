@@ -1,0 +1,126 @@
+# pca9685-servo-controller
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/pca9685-servo-controller, unmodified, at the pinned commit
+Command in the guest: pca9685-servo-controller -f 50 0 0 307
+Bench: i2c
+Ran for 4 s in QEMU (TCG); state read at 3 s
+
+## What the program printed
+
+```
+Setting frequency to 50
+Setting pin=0 to on=0 off=307
+```
+
+## What the bench showed (PCA9685@0x40)
+
+```json
+{
+ "address": 64,
+ "sleeping": false,
+ "frequency_hz": 50.028816598360656,
+ "prescale": 121,
+ "invert": false,
+ "channels": [
+  {
+   "channel": 0,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 1,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 2,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 3,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 4,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 5,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 6,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 7,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 8,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 9,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 10,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 11,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 12,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 13,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 14,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 15,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  }
+ ]
+}
+```
+
+## Bus transactions the back end decoded (14; first and last 15)
+
+```
+PCA9685@0x40 all LEDs on 0 off 0 (0.00 ms)
+PCA9685@0x40 MODE2 = 0x24 (OUTDRV)
+PCA9685@0x40 MODE1 = 0x01 (ALLCALL)
+PCA9685@0x40 MODE1 read = 0x01 (ALLCALL)
+PCA9685@0x40 MODE1 = 0x01 (ALLCALL)
+PCA9685@0x40 LED0 ON_L = 0x00
+PCA9685@0x40 MODE1 read = 0x01 (ALLCALL)
+PCA9685@0x40 MODE1 = 0x11 (SLEEP, ALLCALL)
+PCA9685@0x40 PRE_SCALE = 121 (50.0 Hz)
+PCA9685@0x40 MODE1 = 0x01 (ALLCALL)
+PCA9685@0x40 MODE1 = 0xA1 (RESTART, AI, ALLCALL)
+PCA9685@0x40 LED0 on 0 off 307 (1.50 ms)
+PCA9685@0x40 all LEDs on 0 off 0 (0.00 ms)
+PCA9685@0x40 LED0 ON_L = 0x00
+```

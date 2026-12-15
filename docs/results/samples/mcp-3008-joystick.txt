@@ -1,0 +1,113 @@
+# mcp-3008-joystick
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/mcp-3008-joystick, unmodified, at the pinned commit
+Command in the guest: mcp-3008-joystick
+Bench: spi, SPI chip select 0 patched to mcp3008
+Ran for 6 s in QEMU (TCG); state read at 5 s
+
+## What the program printed
+
+```
+Joystick X:  903, Y:  610
+Joystick X:  893, Y:  642
+Joystick X:  881, Y:  673
+Joystick X:  867, Y:  702
+Joystick X:  850, Y:  730
+Joystick X:  831, Y:  757
+Joystick X:  810, Y:  783
+Joystick X:  787, Y:  806
+Joystick X:  762, Y:  828
+Joystick X:  736, Y:  847
+Joystick X:  708, Y:  864
+Joystick X:  678, Y:  879
+Joystick X:  648, Y:  891
+Joystick X:  616, Y:  901
+Joystick X:  584, Y:  908
+Joystick X:  552, Y:  913
+Joystick X:  519, Y:  915
+Joystick X:  486, Y:  914
+Joystick X:  453, Y:  911
+Joystick X:  421, Y:  905
+Joystick X:  389, Y:  896
+Joystick X:  358, Y:  885
+Joystick X:  328, Y:  871
+Joystick X:  300, Y:  855
+Joystick X:  272, Y:  836
+Joystick X:  247, Y:  816
+Joystick X:  223, Y:  793
+Joystick X:  201, Y:  769
+Joystick X:  181, Y:  742
+Joystick X:  163, Y:  715
+Joystick X:  148, Y:  686
+Joystick X:  135, Y:  656
+Joystick X:  124, Y:  624
+Joystick X:  116, Y:  592
+Joystick X:  111, Y:  560
+Joystick X:  108, Y:  527
+Joystick X:  108, Y:  494
+Joystick X:  111, Y:  461
+Joystick X:  117, Y:  429
+Joystick X:  125, Y:  397
+Joystick X:  135, Y:  366
+Joystick X:  148, Y:  336
+Joystick X:  164, Y:  307
+Joystick X:  182, Y:  279
+Joystick X:  202, Y:  253
+Joystick X:  224, Y:  229
+Joystick X:  248, Y:  206
+Joystick X:  273, Y:  186
+Joystick X:  301, Y:  167
+Joystick X:  330, Y:  151
+Joystick X:  359, Y:  138
+Joystick X:  390, Y:  127
+Joystick X:  422, Y:  118
+Joystick X:  455, Y:  112
+Joystick X:  487, Y:  109
+Joystick X:  520, Y:  108
+Joystick X:  553, Y:  110
+Joystick X:  586, Y:  115
+Joystick X:  618, Y:  122
+Joystick X:  649, Y:  132
+```
+
+## What the bench showed (cs0 MCP3008)
+
+```json
+{}
+```
+
+## Bus transactions the back end decoded (120; first and last 15)
+
+```
+MCP3008 cs0 CH0 single-ended → 903 (2.91 V)
+MCP3008 cs0 CH1 single-ended → 610 (1.97 V)
+MCP3008 cs0 CH0 single-ended → 893 (2.88 V)
+MCP3008 cs0 CH1 single-ended → 642 (2.07 V)
+MCP3008 cs0 CH0 single-ended → 881 (2.84 V)
+MCP3008 cs0 CH1 single-ended → 673 (2.17 V)
+MCP3008 cs0 CH0 single-ended → 867 (2.79 V)
+MCP3008 cs0 CH1 single-ended → 702 (2.26 V)
+MCP3008 cs0 CH0 single-ended → 850 (2.74 V)
+MCP3008 cs0 CH1 single-ended → 730 (2.35 V)
+MCP3008 cs0 CH0 single-ended → 831 (2.68 V)
+MCP3008 cs0 CH1 single-ended → 757 (2.44 V)
+MCP3008 cs0 CH0 single-ended → 810 (2.61 V)
+MCP3008 cs0 CH1 single-ended → 783 (2.52 V)
+MCP3008 cs0 CH0 single-ended → 787 (2.54 V)
+...
+MCP3008 cs0 CH1 single-ended → 118 (0.38 V)
+MCP3008 cs0 CH0 single-ended → 455 (1.47 V)
+MCP3008 cs0 CH1 single-ended → 112 (0.36 V)
+MCP3008 cs0 CH0 single-ended → 487 (1.57 V)
+MCP3008 cs0 CH1 single-ended → 109 (0.35 V)
+MCP3008 cs0 CH0 single-ended → 520 (1.68 V)
+MCP3008 cs0 CH1 single-ended → 108 (0.35 V)
+MCP3008 cs0 CH0 single-ended → 553 (1.78 V)
+MCP3008 cs0 CH1 single-ended → 110 (0.35 V)
+MCP3008 cs0 CH0 single-ended → 586 (1.89 V)
+MCP3008 cs0 CH1 single-ended → 115 (0.37 V)
+MCP3008 cs0 CH0 single-ended → 618 (1.99 V)
+MCP3008 cs0 CH1 single-ended → 122 (0.39 V)
+MCP3008 cs0 CH0 single-ended → 649 (2.09 V)
+MCP3008 cs0 CH1 single-ended → 132 (0.43 V)
+```

@@ -1,6 +1,6 @@
 # Patchbay drivers for QNX SDP 8.0, and the pure core built for the host.
 #
-#   make                 i2c-virtio and spi-virtio for x86_64 (needs qnxsdp-env.sh sourced)
+#   make                 i2c-virtio, spi-virtio and gpio-virtio for x86_64 (needs qnxsdp-env.sh sourced)
 #   make ARCH=aarch64le  the same for 64-bit ARM
 #   make host            build/host/libpbcore.so and the C unit tests, with the host compiler
 #   make check           run the C unit tests
@@ -10,10 +10,10 @@ QCC := qcc -Vgcc_nto$(ARCH)
 WARN := -Wall -Wextra -Werror -Wno-unused-parameter
 CFLAGS := -O2 -g -std=gnu11 $(WARN) -Icore -Iqnx
 
-CORE := core/pb_vring.c core/pb_i2c.c core/pb_spi.c
+CORE := core/pb_vring.c core/pb_i2c.c core/pb_spi.c core/pb_gpio.c
 CORE_H := $(wildcard core/*.h)
 
-all: $(OUT)/i2c-virtio $(OUT)/spi-virtio $(OUT)/pbprobe
+all: $(OUT)/i2c-virtio $(OUT)/spi-virtio $(OUT)/gpio-virtio $(OUT)/pbprobe
 
 $(OUT)/pbprobe: tools/pbprobe.c
 	@mkdir -p $(OUT)
@@ -28,6 +28,10 @@ $(OUT)/spi-virtio: qnx/spi-virtio.c qnx/pb_vpci.c core/pb_vring.c core/pb_spi.c 
 	@mkdir -p $(OUT)
 	$(QCC) $(CFLAGS) -o $@ qnx/spi-virtio.c qnx/pb_vpci.c core/pb_vring.c core/pb_spi.c \
 		-l:libio-spi.a -lpci -lsecpol -lslog2
+
+$(OUT)/gpio-virtio: qnx/gpio-virtio.c qnx/pb_vpci.c core/pb_vring.c core/pb_gpio.c qnx/pb_vpci.h $(CORE_H)
+	@mkdir -p $(OUT)
+	$(QCC) $(CFLAGS) -o $@ qnx/gpio-virtio.c qnx/pb_vpci.c core/pb_vring.c core/pb_gpio.c -lpci -lsecpol
 
 # --- host -----------------------------------------------------------------------------------------------------------
 HOSTCC ?= cc

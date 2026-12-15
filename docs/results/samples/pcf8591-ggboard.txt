@@ -1,0 +1,286 @@
+# pcf8591-ggboard
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/pcf8591, unmodified, at the pinned commit
+Command in the guest: pcf8591-ggboard
+Bench: i2c
+Ran for 5 s in QEMU (TCG); state read at 4 s
+
+## What the program printed
+
+```
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 79
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  79 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  78 177 135 0
+New 10K POT value: 78
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New input values:  77 177 135 0
+New 10K POT value: 77
+New 5537 Photoresistor value: 177
+New MF58 Thermistor value: 135
+New AIN3 value: 0
+New 
+```
+
+## What the bench showed (PCF8591@0x48)
+
+```json
+{
+ "inputs": [
+  0.896,
+  2.298,
+  1.747,
+  0.0
+ ],
+ "dac": 83,
+ "output_enabled": true,
+ "channel": 0,
+ "auto_increment": true,
+ "programming": 0,
+ "result": 0
+}
+```
+
+## Bus transactions the back end decoded (2970; first and last 15)
+
+```
+PCF8591 control 0x40: AIN0, output on; read 0x53, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x4F, the previous conversion
+PCF8591 control 0x41: AIN1, output on; read 0x4F, the previous conversion
+PCF8591 control 0x41: AIN1, output on; read 0xB1, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0xB1, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0x87, the previous conversion
+PCF8591 control 0x43: AIN3, output on; read 0x87, the previous conversion
+PCF8591 control 0x43: AIN3, output on; read 0x00, the previous conversion
+PCF8591 control 0x44: AIN0 onwards, auto-increment, output on; read 0x00 0x4F 0xB1 0x87, the first byte the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x00, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x4F, the previous conversion
+PCF8591 control 0x41: AIN1, output on; read 0x4F, the previous conversion
+PCF8591 control 0x41: AIN1, output on; read 0xB1, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0xB1, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0x87, the previous conversion
+...
+PCF8591 control 0x41: AIN1, output on; read 0xB2, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0xB2, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0x87, the previous conversion
+PCF8591 control 0x43: AIN3, output on; read 0x87, the previous conversion
+PCF8591 control 0x43: AIN3, output on; read 0x00, the previous conversion
+PCF8591 control 0x44: AIN0 onwards, auto-increment, output on; read 0x00 0x42 0xB2 0x87, the first byte the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x00, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x42, the previous conversion
+PCF8591 control 0x41: AIN1, output on; read 0x42, the previous conversion
+PCF8591 control 0x41: AIN1, output on; read 0xB2, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0xB2, the previous conversion
+PCF8591 control 0x42: AIN2, output on; read 0x87, the previous conversion
+PCF8591 control 0x43: AIN3, output on; read 0x87, the previous conversion
+PCF8591 control 0x43: AIN3, output on; read 0x00, the previous conversion
+PCF8591 control 0x44: AIN0 onwards, auto-increment, output on; read 0x00 0x42 0xB2 0x87, the first byte the previous conversion
+```

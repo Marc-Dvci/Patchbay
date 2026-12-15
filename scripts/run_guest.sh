@@ -61,7 +61,8 @@ start_backend() {
     local stamp s; stamp="$(date +%Y%m%d-%H%M%S)"; s="$(session)"
     BACKEND_LOG="$RUN/backend-$stamp.log"
     echo "$s/control-$stamp.sock" >"$RUN/control.path"
-    PYTHONPATH="$REPO" nohup "$PY" -m patchbay serve --i2c "$s/i2c.sock" --spi "$s/spi.sock" \
+    PYTHONPATH="$REPO" nohup "$PY" -m patchbay serve --i2c "$s/i2c.sock" --spi "$s/spi.sock" --gpio "$s/gpio.sock" \
+        --gpio-wiring "${PB_GPIO_WIRING:-led-blink}" \
         --control "$s/control-$stamp.sock" --events "$s/events-$stamp.jsonl" --trace >"$BACKEND_LOG" 2>&1 &
     echo "$s/events-$stamp.jsonl" >"$RUN/events.path"
     echo $! >"$RUN/backend.pid"
@@ -97,6 +98,7 @@ start_guest() {
         -object memory-backend-memfd,id=mem,size=1G,share=on \
         -chardev "socket,id=vi2c,path=$s/i2c.sock" -device vhost-user-i2c-pci,chardev=vi2c \
         "${spi[@]}" \
+        -chardev "socket,id=vgpio,path=$s/gpio.sock" -device vhost-user-gpio-pci,chardev=vgpio \
         -drive "file=$IMAGE/disk-qemu.vmdk,if=ide,id=drv0,snapshot=on" \
         -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$SSH_PORT-:22" -device virtio-net-pci,netdev=net0 \
         -kernel "$IMAGE/ifs.bin" -display none -vga none \

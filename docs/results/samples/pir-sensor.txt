@@ -1,0 +1,280 @@
+# pir-sensor
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/pir-sensor, unmodified, at the pinned commit
+Command in the guest: pir-sensor
+Bench: gpio, GPIO header wired for pir-sensor
+Ran for 15 s in QEMU (TCG); state read at 14 s
+
+## What the program printed
+
+```
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+No Motion
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Motion Detected!!!
+Exiting ...
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "pir-sensor",
+ "parts": {
+  "pir": {
+   "motion": false
+  },
+  "led": {
+   "on": false,
+   "transitions": 4,
+   "changed_at": 16693.279377783
+  }
+ },
+ "lines": {
+  "5": {
+   "dir": "out",
+   "level": 0
+  },
+  "6": {
+   "dir": "out",
+   "level": 1
+  },
+  "12": {
+   "dir": "in",
+   "level": 0
+  },
+  "13": {
+   "dir": "out",
+   "level": 1
+  },
+  "16": {
+   "dir": "in",
+   "level": 0
+  },
+  "17": {
+   "dir": "out",
+   "level": 1
+  },
+  "18": {
+   "dir": "out",
+   "level": 1
+  },
+  "19": {
+   "dir": "out",
+   "level": 0
+  },
+  "20": {
+   "dir": "out",
+   "level": 0
+  },
+  "21": {
+   "dir": "in",
+   "level": 0
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "23": {
+   "dir": "out",
+   "level": 0
+  },
+  "24": {
+   "dir": "out",
+   "level": 1
+  },
+  "25": {
+   "dir": "out",
+   "level": 1
+  },
+  "26": {
+   "dir": "out",
+   "level": 1
+  },
+  "27": {
+   "dir": "out",
+   "level": 0
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (151; first and last 15)
+
+```
+GPIO20 SET_DIRECTION out
+GPIO21 SET_DIRECTION in
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+...
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 0
+GPIO20 SET_VALUE 1
+GPIO20 SET_VALUE 1
+GPIO20 SET_VALUE 1
+GPIO20 SET_VALUE 1
+GPIO20 SET_VALUE 0
+```

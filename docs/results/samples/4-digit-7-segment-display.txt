@@ -1,0 +1,136 @@
+# 4-digit-7-segment-display
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/4-digit-7-segment-display, unmodified, at the pinned commit
+Command in the guest: 4-digit-7-segment-display
+Bench: gpio, GPIO header wired for 4-digit-7-segment-display
+Ran for 10 s in QEMU (TCG); state read at 9 s
+
+## What the program printed
+
+```
+Terminated
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "4-digit-7-segment-display",
+ "parts": {
+  "four-digit": {
+   "transitions": 5878,
+   "changed_at": 16667.253795844,
+   "shown": "0036",
+   "points": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "enabled": []
+  }
+ },
+ "lines": {
+  "5": {
+   "dir": "out",
+   "level": 1
+  },
+  "6": {
+   "dir": "out",
+   "level": 1
+  },
+  "12": {
+   "dir": "out",
+   "level": 0
+  },
+  "13": {
+   "dir": "out",
+   "level": 1
+  },
+  "16": {
+   "dir": "out",
+   "level": 0
+  },
+  "17": {
+   "dir": "out",
+   "level": 1
+  },
+  "18": {
+   "dir": "out",
+   "level": 1
+  },
+  "19": {
+   "dir": "out",
+   "level": 1
+  },
+  "20": {
+   "dir": "out",
+   "level": 1
+  },
+  "21": {
+   "dir": "out",
+   "level": 0
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "23": {
+   "dir": "out",
+   "level": 1
+  },
+  "24": {
+   "dir": "out",
+   "level": 1
+  },
+  "25": {
+   "dir": "out",
+   "level": 1
+  },
+  "26": {
+   "dir": "out",
+   "level": 1
+  },
+  "27": {
+   "dir": "out",
+   "level": 0
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (21745; first and last 15)
+
+```
+GPIO23 SET_DIRECTION out
+GPIO6 SET_DIRECTION out
+GPIO20 SET_DIRECTION out
+GPIO5 SET_DIRECTION out
+GPIO24 SET_DIRECTION out
+GPIO19 SET_DIRECTION out
+GPIO12 SET_DIRECTION out
+GPIO21 SET_DIRECTION out
+GPIO18 SET_DIRECTION out
+GPIO13 SET_DIRECTION out
+GPIO26 SET_DIRECTION out
+GPIO25 SET_DIRECTION out
+GPIO18 SET_VALUE 1
+GPIO13 SET_VALUE 1
+GPIO26 SET_VALUE 1
+...
+GPIO24 SET_VALUE 0
+GPIO19 SET_VALUE 1
+GPIO12 SET_VALUE 1
+GPIO21 SET_VALUE 0
+GPIO26 SET_VALUE 0
+GPIO18 SET_VALUE 1
+GPIO13 SET_VALUE 1
+GPIO26 SET_VALUE 1
+GPIO25 SET_VALUE 1
+GPIO23 SET_VALUE 0
+GPIO6 SET_VALUE 1
+GPIO20 SET_VALUE 1
+GPIO5 SET_VALUE 0
+GPIO24 SET_VALUE 0
+GPIO19 SET_VALUE 0
+```

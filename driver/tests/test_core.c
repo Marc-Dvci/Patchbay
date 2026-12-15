@@ -1,5 +1,5 @@
 /*
- * Host unit tests for driver/core: the split ring's driver half and the I2C/SPI framing.
+ * Host unit tests for driver/core: the split ring's driver half, the I2C/SPI framing and the GPIO mapping.
  * Built with AddressSanitizer and UBSan by `make -C driver check`. Each test is named for the behaviour it pins.
  */
 #include <errno.h>
@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "pb_gpio.h"
 #include "pb_i2c.h"
 #include "pb_le.h"
 #include "pb_spi.h"
@@ -314,6 +315,49 @@ static void test_spi_plan_refuses_unequal_duplex_lengths_and_empty_transfers(voi
     CHECK(pb_spi_plan(0, 8, 0, 1, tx, 4, 0, arena, 0, 20, &r) == -ENOBUFS);
 }
 
+static void test_gpio_request_is_little_endian_type_line_value(void)
+{
+    uint8_t b[PB_GPIO_REQ_LEN];
+    pb_gpio_request(b, PB_GPIO_MSG_SET_VALUE, 0x0114, 0x01020304u);
+    static const uint8_t want[PB_GPIO_REQ_LEN] = { 0x05, 0x00, 0x14, 0x01, 0x04, 0x03, 0x02, 0x01 };
+    CHECK(memcmp(b, want, sizeof(want)) == 0);
+}
+
+static void test_gpio_function_select_maps_to_virtio_direction_and_back(void)
+{
+    CHECK(pb_gpio_direction(PB_RPI_FUNC_IN) == (int)PB_GPIO_DIR_IN);
+    CHECK(pb_gpio_direction(PB_RPI_FUNC_OUT) == (int)PB_GPIO_DIR_OUT);
+    CHECK(pb_gpio_direction(4u) == -1);  /* RPI_GPIO_FUNC_ALT_0: no virtio equivalent */
+    CHECK(pb_gpio_function(PB_GPIO_DIR_IN) == PB_RPI_FUNC_IN);
+    CHECK(pb_gpio_function(PB_GPIO_DIR_OUT) == PB_RPI_FUNC_OUT);
+    CHECK(pb_gpio_function(PB_GPIO_DIR_NONE) == PB_RPI_FUNC_NULL);
+}
+
+static void test_gpio_detect_masks_become_one_virtio_interrupt_type(void)
+{
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_EDGE_RISING) == (int)PB_GPIO_IRQ_EDGE_RISING);
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_EDGE_FALLING) == (int)PB_GPIO_IRQ_EDGE_FALLING);
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_EDGE_RISING | PB_RPI_EVENT_EDGE_FALLING) == (int)PB_GPIO_IRQ_EDGE_BOTH);
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_EDGE_RISING | PB_RPI_EVENT_LEVEL_HIGH) == (int)PB_GPIO_IRQ_EDGE_RISING);
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_LEVEL_HIGH) == (int)PB_GPIO_IRQ_LEVEL_HIGH);
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_LEVEL_LOW) == (int)PB_GPIO_IRQ_LEVEL_LOW);
+    CHECK(pb_gpio_irq_type(PB_RPI_EVENT_LEVEL_HIGH | PB_RPI_EVENT_LEVEL_LOW) == -1);
+    CHECK(pb_gpio_irq_type(0u) == -1);
+}
+
+static void test_gpio_an_interrupt_on_both_edges_goes_to_the_clients_of_that_edge(void)
+{
+    unsigned rise = PB_RPI_EVENT_EDGE_RISING, fall = PB_RPI_EVENT_EDGE_FALLING;
+    CHECK(pb_gpio_client_wants(rise, PB_GPIO_IRQ_EDGE_BOTH, 1u));
+    CHECK(!pb_gpio_client_wants(rise, PB_GPIO_IRQ_EDGE_BOTH, 0u));
+    CHECK(pb_gpio_client_wants(fall, PB_GPIO_IRQ_EDGE_BOTH, 0u));
+    CHECK(pb_gpio_client_wants(rise | fall, PB_GPIO_IRQ_EDGE_BOTH, 0u));
+    CHECK(pb_gpio_client_wants(rise, PB_GPIO_IRQ_EDGE_RISING, 0u));
+    CHECK(!pb_gpio_client_wants(fall, PB_GPIO_IRQ_EDGE_RISING, 0u));
+    CHECK(pb_gpio_client_wants(PB_RPI_EVENT_LEVEL_LOW, PB_GPIO_IRQ_LEVEL_LOW, 0u));
+    CHECK(!pb_gpio_client_wants(rise, PB_GPIO_IRQ_NONE, 1u));
+}
+
 int main(void)
 {
     test_layout_matches_virtio_alignment();
@@ -333,6 +377,10 @@ int main(void)
     test_spi_config_decodes_the_32_byte_layout();
     test_spi_full_duplex_plan_puts_head_and_tx_out_rx_and_result_in();
     test_spi_plan_refuses_unequal_duplex_lengths_and_empty_transfers();
-    printf("%d tests, %d checks, %d failed\n", 17, checks, failures);
+    test_gpio_request_is_little_endian_type_line_value();
+    test_gpio_function_select_maps_to_virtio_direction_and_back();
+    test_gpio_detect_masks_become_one_virtio_interrupt_type();
+    test_gpio_an_interrupt_on_both_edges_goes_to_the_clients_of_that_edge();
+    printf("%d tests, %d checks, %d failed\n", 21, checks, failures);
     return failures == 0 ? 0 : 1;
 }

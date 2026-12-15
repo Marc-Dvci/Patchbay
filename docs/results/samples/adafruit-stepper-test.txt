@@ -1,0 +1,142 @@
+# adafruit-stepper-test
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/adafruit-dc-stepper-hat, unmodified, at the pinned commit
+Command in the guest: adafruit-stepper-test
+Bench: i2c
+Ran for 20 s in QEMU (TCG); state read at 2 s
+
+## What the program printed
+
+```
+
+```
+
+## What the bench showed (PCA9685@0x60)
+
+```json
+{
+ "address": 96,
+ "sleeping": false,
+ "frequency_hz": 1525.87890625,
+ "prescale": 3,
+ "invert": false,
+ "channels": [
+  {
+   "channel": 0,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 1,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 2,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 3,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 4,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 5,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 6,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 7,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 8,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 9,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 10,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 11,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 12,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 13,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 14,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  },
+  {
+   "channel": 15,
+   "duty": 0.0,
+   "pulse_us": 0.0
+  }
+ ]
+}
+```
+
+## Bus transactions the back end decoded (1622; first and last 15)
+
+```
+PCA9685@0x60 all LEDs on 0 off 0 (0.00 ms)
+PCA9685@0x60 MODE2 = 0x24 (OUTDRV)
+PCA9685@0x60 MODE1 = 0x01 (ALLCALL)
+PCA9685@0x60 MODE1 read = 0x01 (ALLCALL)
+PCA9685@0x60 MODE1 = 0x01 (ALLCALL)
+PCA9685@0x60 MODE1 read = 0x01 (ALLCALL)
+PCA9685@0x60 MODE1 = 0x11 (SLEEP, ALLCALL)
+PCA9685@0x60 PRE_SCALE = 3 (1525.9 Hz)
+PCA9685@0x60 MODE1 = 0x01 (ALLCALL)
+PCA9685@0x60 MODE1 = 0xA1 (RESTART, AI, ALLCALL)
+PCA9685@0x60 LED8 on full off 0 (0.66 ms)
+PCA9685@0x60 LED13 on full off 0 (0.66 ms)
+PCA9685@0x60 LED9 on full off 0 (0.66 ms)
+PCA9685@0x60 LED11 on 0 off full (0.00 ms)
+PCA9685@0x60 LED10 on 0 off full (0.00 ms)
+...
+PCA9685@0x60 LED12 on 0 off full (0.00 ms)
+PCA9685@0x60 LED9 on 0 off full (0.00 ms)
+PCA9685@0x60 LED11 on full off 0 (0.66 ms)
+PCA9685@0x60 LED10 on 0 off full (0.00 ms)
+PCA9685@0x60 LED12 on 0 off full (0.00 ms)
+PCA9685@0x60 LED9 on full off 0 (0.66 ms)
+PCA9685@0x60 LED11 on 0 off full (0.00 ms)
+PCA9685@0x60 LED10 on 0 off full (0.00 ms)
+PCA9685@0x60 LED12 on 0 off full (0.00 ms)
+PCA9685@0x60 LED9 on 0 off full (0.00 ms)
+PCA9685@0x60 LED11 on 0 off full (0.00 ms)
+PCA9685@0x60 LED10 on 0 off full (0.00 ms)
+PCA9685@0x60 LED12 on 0 off full (0.00 ms)
+PCA9685@0x60 all LEDs on 0 off 0 (0.00 ms)
+PCA9685@0x60 LED0 ON_L = 0x00
+```

@@ -1,0 +1,82 @@
+# pcf8591-10kpot
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/pcf8591, unmodified, at the pinned commit
+Command in the guest: pcf8591-10kpot
+Bench: i2c
+Ran for 5 s in QEMU (TCG); state read at 4 s
+
+## What the program printed
+
+```
+New 10K POT value: 114
+New 10K POT value: 113
+New 10K POT value: 112
+New 10K POT value: 111
+New 10K POT value: 110
+New 10K POT value: 109
+New 10K POT value: 108
+New 10K POT value: 107
+New 10K POT value: 106
+New 10K POT value: 105
+New 10K POT value: 104
+New 10K POT value: 103
+New 10K POT value: 102
+New 10K POT value: 101
+New 10K POT value: 100
+Exiting ...
+```
+
+## What the bench showed (PCF8591@0x48)
+
+```json
+{
+ "inputs": [
+  1.339,
+  2.268,
+  1.743,
+  0.0
+ ],
+ "dac": 0,
+ "output_enabled": true,
+ "channel": 0,
+ "auto_increment": false,
+ "programming": 0,
+ "result": 103
+}
+```
+
+## Bus transactions the back end decoded (460; first and last 15)
+
+```
+PCF8591 control 0x40: AIN0, output on; read 0x00, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x72, the previous conversion
+...
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+PCF8591 control 0x40: AIN0, output on; read 0x64, the previous conversion
+```

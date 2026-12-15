@@ -1,0 +1,77 @@
+# led-max7219-matrix-8x8
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/led-max7219-matrix-8x8, unmodified, at the pinned commit
+Command in the guest: led-max7219-matrix-8x8
+Bench: spi, SPI chip select 0 patched to max7219
+Ran for 12 s in QEMU (TCG); state read at 1.5 s
+
+## What the program printed
+
+```
+
+```
+
+## What the bench showed (cs0 MAX7219)
+
+```json
+{
+ "rows": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "display": [
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........",
+  "........"
+ ],
+ "intensity": 1,
+ "shutdown": false,
+ "display_test": false
+}
+```
+
+## Bus transactions the back end decoded (30; first and last 15)
+
+```
+cs0 MAX7219 SHUTDOWN = 0 (shutdown)
+cs0 MAX7219 DISPLAY_TEST = 0 (normal)
+cs0 MAX7219 SCAN_LIMIT = 7
+cs0 MAX7219 DECODE = 0b00000000
+cs0 MAX7219 INTENSITY = 1
+cs0 MAX7219 SHUTDOWN = 1 (normal operation)
+cs0 MAX7219 DIGIT0 = 0b00000000
+cs0 MAX7219 DIGIT1 = 0b00000000
+cs0 MAX7219 DIGIT2 = 0b00000000
+cs0 MAX7219 DIGIT3 = 0b00000000
+cs0 MAX7219 DIGIT4 = 0b00000000
+cs0 MAX7219 DIGIT5 = 0b00000000
+cs0 MAX7219 DIGIT6 = 0b00000000
+cs0 MAX7219 DIGIT7 = 0b00000000
+cs0 MAX7219 DIGIT0 = 0b11111111
+cs0 MAX7219 DIGIT0 = 0b00000000
+cs0 MAX7219 DIGIT1 = 0b11111111
+cs0 MAX7219 DIGIT1 = 0b00000000
+cs0 MAX7219 DIGIT2 = 0b11111111
+cs0 MAX7219 DIGIT2 = 0b00000000
+cs0 MAX7219 DIGIT3 = 0b11111111
+cs0 MAX7219 DIGIT3 = 0b00000000
+cs0 MAX7219 DIGIT4 = 0b11111111
+cs0 MAX7219 DIGIT4 = 0b00000000
+cs0 MAX7219 DIGIT5 = 0b11111111
+cs0 MAX7219 DIGIT5 = 0b00000000
+cs0 MAX7219 DIGIT6 = 0b11111111
+cs0 MAX7219 DIGIT6 = 0b00000000
+cs0 MAX7219 DIGIT7 = 0b11111111
+cs0 MAX7219 DIGIT7 = 0b00000000
+```

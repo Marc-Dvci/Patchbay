@@ -1,0 +1,85 @@
+# led-rgb
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/led-rgb-4-wire, unmodified, at the pinned commit
+Command in the guest: led-rgb
+Bench: gpio, GPIO header wired for led-rgb-4-wire
+Ran for 8 s in QEMU (TCG); state read at 7 s
+
+## What the program printed
+
+```
+Terminated
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "led-rgb-4-wire",
+ "parts": {
+  "rgb-led": {
+   "transitions": 12,
+   "changed_at": 16645.379555906,
+   "colour": "off",
+   "rgb": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "lines": {
+  "16": {
+   "dir": "out",
+   "level": 0
+  },
+  "17": {
+   "dir": "out",
+   "level": 0
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "27": {
+   "dir": "out",
+   "level": 0
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (27; first and last 15)
+
+```
+GPIO17 SET_DIRECTION out
+GPIO27 SET_DIRECTION out
+GPIO22 SET_DIRECTION out
+GPIO17 SET_VALUE 0
+GPIO27 SET_VALUE 0
+GPIO22 SET_VALUE 0
+GPIO17 SET_VALUE 1
+GPIO27 SET_VALUE 0
+GPIO22 SET_VALUE 0
+GPIO17 SET_VALUE 0
+GPIO27 SET_VALUE 1
+GPIO22 SET_VALUE 0
+GPIO17 SET_VALUE 0
+GPIO27 SET_VALUE 0
+GPIO22 SET_VALUE 1
+GPIO17 SET_VALUE 0
+GPIO27 SET_VALUE 0
+GPIO22 SET_VALUE 1
+GPIO17 SET_VALUE 1
+GPIO27 SET_VALUE 1
+GPIO22 SET_VALUE 0
+GPIO17 SET_VALUE 1
+GPIO27 SET_VALUE 1
+GPIO22 SET_VALUE 1
+GPIO17 SET_VALUE 0
+GPIO27 SET_VALUE 0
+GPIO22 SET_VALUE 0
+GPIO17 SET_VALUE 1
+GPIO27 SET_VALUE 0
+GPIO22 SET_VALUE 0
+```

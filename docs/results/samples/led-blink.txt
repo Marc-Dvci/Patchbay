@@ -1,0 +1,52 @@
+# led-blink
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/led-blink, unmodified, at the pinned commit
+Command in the guest: led-blink
+Bench: gpio, GPIO header wired for led-blink
+Ran for 6 s in QEMU (TCG); state read at 5 s
+
+## What the program printed
+
+```
+Terminated
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "led-blink",
+ "parts": {
+  "led": {
+   "transitions": 9,
+   "changed_at": 16636.325098008,
+   "lit": true
+  }
+ },
+ "lines": {
+  "16": {
+   "dir": "out",
+   "level": 1
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (14; first and last 15)
+
+```
+GPIO16 SET_DIRECTION out
+GPIO16 SET_VALUE 0
+GPIO16 SET_VALUE 1
+GPIO16 SET_VALUE 0
+GPIO16 SET_VALUE 1
+GPIO16 SET_VALUE 0
+GPIO16 SET_VALUE 1
+GPIO16 SET_VALUE 0
+GPIO16 SET_VALUE 1
+GPIO16 SET_VALUE 0
+GPIO16 SET_VALUE 1
+GPIO16 SET_VALUE 0
+GPIO16 SET_VALUE 1
+GPIO16 SET_VALUE 0
+```

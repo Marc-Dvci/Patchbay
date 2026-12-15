@@ -1,0 +1,141 @@
+# electromagnet-relay
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/eletromagnet-relay, unmodified, at the pinned commit
+Command in the guest: electromagnet-relay
+Bench: gpio, GPIO header wired for eletromagnet-relay
+Ran for 15 s in QEMU (TCG); state read at 14 s
+
+## What the program printed
+
+```
+Magnet activated
+Magnet deactivated
+Magnet activated
+Magnet deactivated
+Magnet activated
+Magnet deactivated
+Magnet activated
+Magnet deactivated
+Magnet activated
+Magnet deactivated
+Terminated
+```
+
+## What the bench showed (gpio)
+
+```json
+{
+ "profile": "eletromagnet-relay",
+ "parts": {
+  "button": {
+   "pressed": false
+  },
+  "relay": {
+   "on": false,
+   "transitions": 12,
+   "changed_at": 16732.568664282
+  }
+ },
+ "lines": {
+  "5": {
+   "dir": "out",
+   "level": 0
+  },
+  "6": {
+   "dir": "out",
+   "level": 1
+  },
+  "12": {
+   "dir": "in",
+   "level": 0
+  },
+  "13": {
+   "dir": "out",
+   "level": 1
+  },
+  "16": {
+   "dir": "out",
+   "level": 0
+  },
+  "17": {
+   "dir": "out",
+   "level": 0
+  },
+  "18": {
+   "dir": "out",
+   "level": 1
+  },
+  "19": {
+   "dir": "in",
+   "level": 0
+  },
+  "20": {
+   "dir": "in",
+   "level": 0
+  },
+  "21": {
+   "dir": "in",
+   "level": 0
+  },
+  "22": {
+   "dir": "out",
+   "level": 0
+  },
+  "23": {
+   "dir": "out",
+   "level": 0
+  },
+  "24": {
+   "dir": "out",
+   "level": 1
+  },
+  "25": {
+   "dir": "out",
+   "level": 1
+  },
+  "26": {
+   "dir": "out",
+   "level": 1
+  },
+  "27": {
+   "dir": "out",
+   "level": 0
+  }
+ }
+}
+```
+
+## Bus transactions the back end decoded (25; first and last 15)
+
+```
+GPIO19 SET_DIRECTION in
+GPIO19 SET_IRQ_TYPE both edges
+GPIO17 SET_DIRECTION out
+GPIO17 SET_VALUE 0
+GPIO19 interrupt (both edges), level 1
+GPIO17 SET_VALUE 1
+GPIO19 interrupt (both edges), level 0
+GPIO17 SET_VALUE 0
+GPIO19 interrupt (both edges), level 1
+GPIO17 SET_VALUE 1
+GPIO19 interrupt (both edges), level 0
+GPIO17 SET_VALUE 0
+GPIO19 interrupt (both edges), level 1
+GPIO17 SET_VALUE 1
+GPIO19 interrupt (both edges), level 0
+GPIO19 interrupt (both edges), level 0
+GPIO17 SET_VALUE 0
+GPIO19 interrupt (both edges), level 1
+GPIO17 SET_VALUE 1
+GPIO19 interrupt (both edges), level 0
+GPIO17 SET_VALUE 0
+GPIO19 interrupt (both edges), level 1
+GPIO17 SET_VALUE 1
+GPIO19 interrupt (both edges), level 0
+GPIO17 SET_VALUE 0
+GPIO19 interrupt (both edges), level 1
+GPIO17 SET_VALUE 1
+GPIO19 interrupt (both edges), level 0
+GPIO17 SET_VALUE 0
+GPIO19 SET_IRQ_TYPE none
+```

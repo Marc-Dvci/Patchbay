@@ -58,6 +58,12 @@ struct pb_vpci {
     unsigned resets;    /* device resets done to recover */
     unsigned timeouts;
     int verbose;
+    /* A second queue, for devices that have one (virtio GPIO's event queue). Its ring follows queue 0's in the DMA
+     * block; pb_vpci_run serves queue 0 only, pb_vpci_post and pb_vpci_take serve either. */
+    unsigned nq;
+    size_t ring_len;    /* bytes reserved for each queue's ring */
+    struct pb_vq vq1;
+    volatile uint8_t *notify1;
 };
 
 /*
@@ -66,6 +72,22 @@ struct pb_vpci {
  */
 int pb_vpci_open(struct pb_vpci *v, uint16_t virtio_id, unsigned index, uint64_t wanted, uint16_t max_qsize,
                  size_t arena_len, char *errbuf, size_t errlen);
+
+/* The same, with nq queues (1 or 2), each up to max_qsize entries. */
+int pb_vpci_open_n(struct pb_vpci *v, uint16_t virtio_id, unsigned index, uint64_t wanted, uint16_t max_qsize,
+                   unsigned nq, size_t arena_len, char *errbuf, size_t errlen);
+
+/* Add one request to queue q (0 or 1), publish it and notify the device. 0, or the negative pb_vq_add error. The
+ * caller serialises the use of each queue. */
+int pb_vpci_post(struct pb_vpci *v, unsigned q, const struct pb_buf *out, unsigned nout, const struct pb_buf *in,
+                 unsigned nin, uint16_t *head);
+
+/* Take one completed request from queue q: 1 with its head and length, 0 when none, -EIO on a broken ring. */
+int pb_vpci_take(struct pb_vpci *v, unsigned q, uint16_t *head, uint32_t *len);
+
+/* The interrupt count, then a wait until it moves past `seen` or timeout_ns passes (a short sleep when polling). */
+unsigned pb_vpci_irq_seen(struct pb_vpci *v);
+void pb_vpci_wait(struct pb_vpci *v, unsigned seen, uint64_t timeout_ns);
 
 /* Reset the device and bring it back with the same features and memory: the recovery after a timeout. 0 or EIO. */
 int pb_vpci_restart(struct pb_vpci *v);

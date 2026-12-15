@@ -52,6 +52,16 @@ class SpiBus:
             raise ValueError(f"chip select {cs} already taken")
         self.chips[cs] = chip
 
+    def repatch(self, cs: int, chip: SpiChip | None) -> None:
+        """Move a cord: the chip select now reaches another chip, or nothing. On a Raspberry Pi only one breakout is
+        wired at a time, and two of QNX's samples expect different chips on chip select 0."""
+        if not 0 <= cs < self.cs_count:
+            raise ValueError(f"chip select {cs} outside 0..{self.cs_count - 1}")
+        if chip is None:
+            self.chips.pop(cs, None)
+        else:
+            self.chips[cs] = chip
+
     def transfer(self, xfer: SpiTransfer) -> bytes:
         """MISO bytes for one transfer, rx_len long."""
         n = max(len(xfer.tx), xfer.rx_len)

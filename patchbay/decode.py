@@ -8,12 +8,37 @@ models use. The panel shows these lines next to the raw bytes.
 from __future__ import annotations
 
 import struct
+from collections.abc import Callable
 
+from .chips import bh1750, icm20948, lcd1602, max7219, pca9685, pcf8591, sn3218a
 from .chips import bno055 as b
 from .chips import sht3x as s
 
-I2C_NAMES = {0x28: "BNO055", 0x29: "BNO055", 0x44: "SHT3x", 0x45: "SHT3x"}
-SPI_NAMES = {0: "MCP3008"}
+I2C_NAMES = {
+    0x28: "BNO055",
+    0x29: "BNO055",
+    0x44: "SHT3x",
+    0x45: "SHT3x",
+    0x23: "BH1750",
+    0x27: "LCD1602",
+    0x48: "PCF8591",
+    0x54: "SN3218A",
+    0x69: "ICM-20948",
+    0x40: "PCA9685",
+    0x60: "PCA9685",
+}
+# The chips whose own module says what a transaction means: (read, data, acknowledged) per segment.
+I2C_DESCRIBE: dict[int, Callable[[list[tuple[bool, bytes, bool]]], str]] = {
+    0x23: bh1750.describe,
+    0x27: lcd1602.describe,
+    0x48: pcf8591.describe,
+    0x54: sn3218a.describe,
+    0x69: icm20948.describe,
+    0x40: lambda ops: pca9685.describe(ops, address=0x40, freq_hz=50.0),
+    0x60: lambda ops: pca9685.describe(ops, address=0x60, freq_hz=1525.9),
+}
+# Which chip each chip select reaches now; the control socket's "patch" moves a cord and updates this.
+SPI_NAMES = {0: "MCP3008", 1: "MAX7219"}
 
 BNO_REGS = {
     b.CHIP_ID: "CHIP_ID",
@@ -144,6 +169,8 @@ def describe_i2c(segs: list[tuple[int, bool, bytes, bool]]) -> str:
             return f"{who} {SHT_CMDS.get(cmd, f'command 0x{cmd:04X}')}"
         if len(segs) == 1 and segs[0][1]:
             return f"{who} {_sht_read(segs[0][2])}"
+    if addr in I2C_DESCRIBE:
+        return I2C_DESCRIBE[addr]([(rd, data, ok) for _a, rd, data, ok in segs])
     return who
 
 
@@ -158,4 +185,6 @@ def describe_spi(cs: int, tx: bytes, rx: bytes, ok: bool) -> str:
         code = (rx[1] & 3) << 8 | rx[2]
         mode = "single-ended" if single else "differential"
         return f"{who} CH{ch} {mode} → {code} ({code * 3.3 / 1024:.2f} V)"
+    if chip == "MAX7219":
+        return f"cs{cs} {max7219.describe(cs, tx, rx, ok)}"
     return who

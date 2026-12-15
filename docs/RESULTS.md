@@ -8,14 +8,14 @@ recovered, counts), not timing.
 
 | Test | Command | Result |
 |---|---|---|
-| Does QNX already ship virtio I2C or SPI? | `qnxsoftwarecenter_clt -list`, then the `provides` lists in the software center's package metadata (`packages.json` in its server cache) | What the metadata lists for `com.qnx.qnx800.target.driver.virtio` (all versions): the binaries `devb_virtio`, `devc_virtio` and `startup_armv8_fm`. No package in the metadata lists an I2C or SPI virtio driver. The listing comes from the package metadata. No public QNX port of a virtio I2C or SPI driver was found. |
+| Does QNX already ship virtio I2C or SPI? | `qnxsoftwarecenter_clt -list`, then the `provides` lists in the software center's package metadata (`packages.json` in its server cache) | What the metadata lists for `com.qnx.qnx800.target.driver.virtio` (all versions): the binaries `devb_virtio`, `devc_virtio` and `startup_armv8_fm`. No package in the metadata lists an I2C, SPI or GPIO virtio driver. The listing comes from the package metadata. No public QNX port of a virtio I2C, SPI or GPIO driver was found. |
 | Can a QNX guest do one I2C transaction against a simulated chip on this PC? | `scripts/run_guest.sh start`, then `imu-bno055` in the guest | Yes: `BNO055 Chip ID: 0xA0` through `i2c-virtio` and `/dev/i2c1` (QEMU, TCG). |
 
-## The guest sees both controllers
+## The guest sees the three controllers
 
-`scripts/evidence.sh` → [`results/guest_devices.txt`](results/guest_devices.txt): PCI `1af4:1062` (virtio I2C,
-device ID 34) and `1af4:106d` (virtio SPI, device ID 45); `/dev/i2c1`, `/dev/io-spi/spi0/dev0` and `dev1`;
-`i2c-virtio` and `spi-virtio` running.
+[`results/guest_devices.txt`](results/guest_devices.txt): PCI `1af4:1062` (virtio I2C, device ID 34), `1af4:106d`
+(virtio SPI, device ID 45) and `1af4:1069` (virtio GPIO, device ID 41); `/dev/i2c1`, `/dev/io-spi/spi0/dev0` and
+`dev1`, `/dev/gpio/msg`; `i2c-virtio`, `spi-virtio` and `gpio-virtio` running.
 
 ## QNX's samples, unmodified
 
@@ -31,6 +31,75 @@ at `fb1f9df` by `scripts/build_samples.sh`, which refuses a modified tree. Outpu
 
 The back end's view of the same bus: [`results/backend_trace_tail.txt`](results/backend_trace_tail.txt), for example
 `spi  cs0 tx 018000 rx3 ok 000262` (the sample's start bit, channel 0, and the 10-bit answer).
+
+## 24 of QNX's sample programs, unmodified
+
+`scripts/build_samples.sh` builds every program in
+[qnx/Raspberry-Pi-Hardware-Component-Samples](https://github.com/qnx/Raspberry-Pi-Hardware-Component-Samples) at
+`4d3db29` that talks I2C or SPI, and every GPIO program that works with levels and edges, and refuses a modified
+tree. `python3 scripts/samples.py` wires the bench as each sample's README wires the board (it moves the SPI cord
+for the MAX7219 sample, and wires each GPIO sample's circuit to the header), runs the program in the guest, reads
+what the chips and parts show through the back end's control socket, and writes one file per program to
+[`results/samples/`](results/samples/summary.md): the program's output, the bench's state and the bus transactions
+the back end decoded. Run of 15 Dec 2026 (QEMU, TCG).
+
+| Program | Bus | What shows it ran |
+|---|---|---|
+| [`imu-bno055`](results/samples/imu-bno055.txt) | I2C, BNO055 0x28 | `BNO055 Chip ID: 0xA0`, calibration, then orientation readings |
+| [`temp-humidity-sht3x`](results/samples/temp-humidity-sht3x.txt) | I2C, SHT3x 0x44 | `Temp: 22.63°C, Humidity: 45.59%` |
+| [`imu-icm-20948`](results/samples/imu-icm-20948.txt) | I2C, ICM-20948 0x69 | `WHO_AM_I` check, calibration, then accelerometer and gyroscope lines |
+| [`lcd-1602`](results/samples/lcd-1602.txt) | I2C, PCF8574 0x27 and HD44780 | the display reads `Hello, world!` on line 1 with the `C on QNX!` marquee on line 2 |
+| [`light-sensor-bh-1750`](results/samples/light-sensor-bh-1750.txt) | I2C, BH1750 0x23 | `lux: 368` |
+| [`sn3218a-rgb-led`](results/samples/sn3218a-rgb-led.txt) | I2C, SN3218A 0x54 | `SN3218 initialization complete.`, then the colour cycle latched into the outputs |
+| [`pca9685-servo-controller`](results/samples/pca9685-servo-controller.txt) | I2C, PCA9685 0x40 | `-f 50 0 0 307`: PRE_SCALE 121 (50.0 Hz), LED0 off at 307 (1.50 ms) |
+| [`adafruit-dc-motor-test`](results/samples/adafruit-dc-motor-test.txt) | I2C, PCA9685 0x60 | `Spinning forwards`, `Spinning backwards`, `Releasing motor` |
+| [`adafruit-stepper-test`](results/samples/adafruit-stepper-test.txt) | I2C, PCA9685 0x60 | 1622 transactions: 200 full steps forward and 200 back on the coil channels |
+| [`pcf8591-10kpot`](results/samples/pcf8591-10kpot.txt) | I2C, PCF8591 0x48 | `New 10K POT value:` following the potentiometer |
+| [`pcf8591-10kpot-led-control`](results/samples/pcf8591-10kpot-led-control.txt) | I2C, PCF8591 0x48 | `Outputting value to DAC`, and the DAC holds the value |
+| [`pcf8591-ggboard`](results/samples/pcf8591-ggboard.txt) | I2C, PCF8591 0x48 | photoresistor, thermistor and potentiometer values on every pass |
+| [`mcp-3008-joystick`](results/samples/mcp-3008-joystick.txt) | SPI cs0, MCP3008 | `Joystick X:` and `Y:` codes |
+| [`led-max7219-matrix-8x8`](results/samples/led-max7219-matrix-8x8.txt) | SPI cs0, MAX7219 | each of the 8 rows lit, then cleared |
+| [`joystick-matrix-game`](results/samples/joystick-matrix-game.txt) | SPI cs0 MCP3008, cs1 MAX7219 | the player and the food on the 8x8 matrix, moving with the stick |
+| [`led-blink`](results/samples/led-blink.txt) | GPIO16 | the LED changed 9 times |
+| [`led-rgb`](results/samples/led-rgb.txt) | GPIO17, 22, 27 | the colour cycle, 12 changes |
+| [`7-segment-display`](results/samples/7-segment-display.txt) | GPIO, 8 segments | the digit counts up (`6` when read) |
+| [`4-digit-7-segment-display`](results/samples/4-digit-7-segment-display.txt) | GPIO, 8 segments and 4 digits | the multiplexed display reads `0036` |
+| [`keypad-numeric`](results/samples/keypad-numeric.txt) | GPIO, 4x4 matrix | `Key Pressed:` for 15 keys |
+| [`pir-sensor`](results/samples/pir-sensor.txt) | GPIO21 in, GPIO20 out | `Motion Detected!!!` while the sensor is high, and the LED with it |
+| [`led-button`](results/samples/led-button.txt) | GPIO20 edges, GPIO16 out | the LED follows the button through 10 changes, on interrupts |
+| [`electromagnet-relay`](results/samples/electromagnet-relay.txt) | GPIO19 edges, GPIO17 out | `Magnet activated`, `Magnet deactivated`, on interrupts |
+| [`rotary-encoder`](results/samples/rotary-encoder.txt) | GPIO17, 18, 27 edges | `Rotated to 1`, `2`, `3`, `Button Pressed`, on interrupts |
+
+Display programs print nothing; the bench's state is their output.
+
+## The GPIO driver
+
+`gpio-virtio` is a QNX resource manager at `/dev/gpio/msg` that speaks the Raspberry Pi GPIO resource manager's
+message interface (`_IO_MSG`, `RPI_GPIO_IOMGR`), so the samples' `rpi_gpio` library talks to it unchanged. Each
+select, write and read becomes a request on the virtio GPIO request queue. `ADD_EVENT` sets the line's interrupt type
+and gives the device one buffer for that line on the event queue; when the device returns it, the driver delivers the
+client's own registered pulse with `MsgDeliverEvent()` and gives the buffer back, which unmasks the line. The three
+programs that wait for edges (`led-button`, `electromagnet-relay` and `rotary-encoder`) ran on those interrupts in
+the run above. PWM has no virtio GPIO form, so `PWM_SETUP` is refused with `ENOTSUP`.
+
+The driver's pure part, [`driver/core/pb_gpio.c`](../driver/core/pb_gpio.c) (request layout, the mapping of function
+selects and detect masks), has its own C unit tests; the back end's device has 19 tests through a real split ring:
+request errors, edges latched while a line is masked, level interrupts that fire again on each new buffer, and the
+buffer returned invalid when the type is set to none.
+
+## Two defects in QNX's samples, found while modelling their chips
+
+- **`imu-icm20948` reads every acceleration and rotation at twice its size.** The sample comments "Set accelerometer
+  to ±4g" and writes `ACCEL_CONFIG = 0x01`, and writes `GYRO_CONFIG_1 = 0x01` for ±500 dps, then converts with
+  8192 LSB/g and 65.5 LSB/dps. In the ICM-20948, bit 0 of both registers is FCHOICE and the full-scale select is bits
+  2:1, and 0x01 is ACCEL_CONFIG's reset value: the chip stays at ±2 g and ±250 dps. On a level board the sample
+  printed a gravity offset of `Z=+19.606 m/s^2`
+  ([output](results/samples/imu-icm-20948.txt)). Writing 0x03 to both registers gives the ranges the comments name.
+- **`rotary-encoder` counts turns in one direction only.** It asks for falling edges on CLK and DT and counts a step
+  when CLK reads low after it last read high, updating that last reading only when an event arrives. In the direction
+  where CLK leads, CLK has always fallen by the time an event arrives, so it never reads high again and those turns
+  are not counted. In the run, three turns one way printed `Rotated to 1`, `2`, `3`, and three turns back printed
+  nothing ([output](results/samples/rotary-encoder.txt)). Asking for both edges on CLK lets it see CLK return high.
 
 ## Fault matrix
 
@@ -131,8 +200,8 @@ fixed. The aarch64le build (`make -C driver ARCH=aarch64le`) produces `i2c-virti
 
 | Kind | Count | What |
 |---|---|---|
-| C unit | 17 tests, 106 checks | `driver/tests/test_core.c`: ring and framing, under AddressSanitizer and UBSan |
-| Python unit | 150 | device ring, vhost-user codec, BNO055, SHT3x, MCP3008, buses, faults, devices, decoder, panel API and replay |
+| C unit | 21 tests, 129 checks | `driver/tests/test_core.c`: ring, I2C and SPI framing, GPIO mapping, under AddressSanitizer and UBSan |
+| Python unit | 367 | device ring, vhost-user codec, the 10 chip models (each replaying its sample's own transfers), the GPIO parts and wirings, the virtio GPIO device, buses, faults, devices, decoder, panel API and replay |
 | Cross | 13 | the driver's C core (host build, ctypes) against the back end's Python device in shared memory |
 | Integration | 19 | the back end's vhost-user state machine over real sockets, memfd and eventfds, including headers and payloads that arrive in pieces; a panel fault button reaching the back end's control socket |
 | Browser (e2e) | 5 | the panel in headless Chromium: axe-core WCAG 2.2 AA at 1440 and 390 px (0 violations), one column with readable rack labels at 390 px, recorded mode disables faults, a fault button from the keyboard |

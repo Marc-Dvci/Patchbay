@@ -1,7 +1,7 @@
 """The back-end process: one vhost-user socket per device, a control socket, one event loop, no threads.
 
-A device object (VirtioI2c, VirtioSpi) turns available chains into completions; this module owns the sockets, the
-shared memory, the kick and call event descriptors, and the vhost-user state machine around the one request queue.
+A device object (VirtioI2c, VirtioSpi, VirtioGpio) turns available chains into completions; this module owns the
+sockets, the shared memory, the kick and call event descriptors, and the vhost-user state machine around the queues.
 """
 
 from __future__ import annotations
@@ -17,11 +17,16 @@ import time
 from dataclasses import dataclass, field
 from typing import Protocol, TextIO
 
+from . import catalog, decode
 from . import vhost_user as vu
-from .clock import FreezableClock
+from .clock import FreezableClock, MonotonicClock
 from .events import EventLog
 from .faults import Fault, FaultPlan
+from .gpio_board import GpioBoard
 from .memory import GuestMemory, MemoryFault, Region
+from .virtio_gpio import VirtioGpio
+from .virtio_i2c import VirtioI2c
+from .virtio_spi import VirtioSpi
 from .vring import DeviceRing, RingError
 
 VIRTIO_RING_F_INDIRECT_DESC = 1 << 28
@@ -42,6 +47,14 @@ class Device(Protocol):
     def poll(self) -> list[tuple[int, int]]: ...
 
     def next_deadline(self) -> float | None: ...
+
+
+class MultiQueueDevice(Device, Protocol):
+    """A device with more than one queue (VirtioGpio: requests and interrupt events): told which queue it serves."""
+
+    def kick_queue(self, idx: int, ring: DeviceRing) -> list[tuple[int, int]]: ...
+
+    def poll_queue(self, idx: int) -> list[tuple[int, int]]: ...
 
 
 @dataclass
@@ -286,7 +299,12 @@ class Connection:
         if q.ring is None:
             return
         try:
-            done = self.device.kick(q.ring) if kicked or q.ring.pending() else self.device.poll()
+            if self.device.num_queues > 1:
+                dev: MultiQueueDevice = self.device  # type: ignore[assignment]
+                idx = self.queues.index(q)
+                done = dev.kick_queue(idx, q.ring) if kicked or q.ring.pending() else dev.poll_queue(idx)
+            else:
+                done = self.device.kick(q.ring) if kicked or q.ring.pending() else self.device.poll()
         except RingError as e:
             self.say(f"driver error, queue stopped: {e}")
             q.ring = None
@@ -481,6 +499,61 @@ class Server:
             if line.strip():
                 sock.sendall((json.dumps(self.command(line)) + "\n").encode())
 
+    def _device(self, name: str) -> object:
+        if name not in self.devices:
+            raise ValueError(f"this back end has no {name} controller")
+        return self.devices[name][1]
+
+    def _board(self) -> GpioBoard:
+        dev = self._device("gpio")
+        if not isinstance(dev, VirtioGpio):
+            raise ValueError("the gpio device is not a GPIO controller")
+        return dev.board
+
+    def _patch(self, cs: int, chip: str) -> dict[str, object]:
+        dev = self._device("spi")
+        if not isinstance(dev, VirtioSpi):
+            raise ValueError("the spi device is not an SPI controller")
+        clock = self.clock if self.clock is not None else MonotonicClock()
+        if chip == "none":
+            dev.bus.repatch(cs, None)
+            decode.SPI_NAMES.pop(cs, None)
+        elif chip in catalog.SPI_CHIPS:
+            made = catalog.SPI_CHIPS[chip](clock)
+            dev.bus.repatch(cs, made)
+            decode.SPI_NAMES[cs] = made.name
+        else:
+            raise ValueError(f"no SPI chip named {chip!r}; known: {', '.join(sorted(catalog.SPI_CHIPS))}, none")
+        self.say(f"spi cs{cs}: cord moved to {chip}")
+        if self.events is not None:
+            self.events.emit({"type": "wiring", "bus": "spi", "cs": cs, "chip": chip})
+        return {"ok": True, "cs": cs, "chip": chip}
+
+    def _press(self, part: str, steps: int) -> dict[str, object]:
+        board = self._board()
+        now = board.clock.now()
+        for p in board.parts:
+            if p.name != part:
+                continue
+            for method in ("press", "turn"):
+                fn = getattr(p, method, None)
+                if callable(fn):
+                    fn(steps, now) if method == "turn" else fn(now)
+                    return {"ok": True, "part": part, "did": method}
+            raise ValueError(f"{part} cannot be pressed or turned")
+        raise ValueError(f"no part named {part!r} on the header ({board.profile})")
+
+    def _state(self) -> dict[str, object]:
+        out: dict[str, object] = {}
+        for name, (_path, dev) in self.devices.items():
+            if isinstance(dev, VirtioI2c):
+                out[name] = {f"{c.name}@0x{a:02X}": catalog.chip_state(c) for a, c in sorted(dev.bus.chips.items())}
+            elif isinstance(dev, VirtioSpi):
+                out[name] = {f"cs{cs} {c.name}": catalog.chip_state(c) for cs, c in sorted(dev.bus.chips.items())}
+            elif isinstance(dev, VirtioGpio):
+                out[name] = dev.board.state()
+        return out
+
     def command(self, line: str) -> dict[str, object]:
         """One control request, a JSON object, and its answer."""
         try:
@@ -527,6 +600,19 @@ class Server:
             if cmd == "stop":
                 self.running = False
                 return {"ok": True}
+            if cmd == "patch":
+                return self._patch(int(req["cs"]), str(req["chip"]))
+            if cmd == "wire":
+                board = self._board()
+                board.wire(str(req["profile"]))
+                self.say(f"GPIO header wired for {board.profile}")
+                if self.events is not None:
+                    self.events.emit({"type": "wiring", "profile": board.profile})
+                return {"ok": True, "profile": board.profile}
+            if cmd == "press":
+                return self._press(str(req["part"]), int(req.get("steps", 1)))
+            if cmd == "state":
+                return {"ok": True, "state": self._state()}
             return {"ok": False, "error": f"unknown command {cmd!r}"}
         except (ValueError, KeyError, TypeError) as e:
             return {"ok": False, "error": str(e)}

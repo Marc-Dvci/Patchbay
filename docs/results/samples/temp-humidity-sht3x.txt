@@ -1,0 +1,64 @@
+# temp-humidity-sht3x
+
+QNX sample: qnx/Raspberry-Pi-Hardware-Component-Samples/temp-humidity-sht3x, unmodified, at the pinned commit
+Command in the guest: temp-humidity-sht3x
+Bench: i2c
+Ran for 6 s in QEMU (TCG); state read at 5 s
+
+## What the program printed
+
+```
+Temp: 22.63°C, Humidity: 45.58%
+Temp: 22.63°C, Humidity: 45.59%
+Temp: 22.63°C, Humidity: 45.60%
+Temp: 22.63°C, Humidity: 45.61%
+Temp: 22.64°C, Humidity: 45.62%
+Temp: 22.64°C, Humidity: 45.63%
+Temp: 22.64°C, Humidity: 45.64%
+Temp: 22.64°C, Humidity: 45.65%
+Temp: 22.64°C, Humidity: 45.66%
+Temp: 22.65°C, Humidity: 45.67%
+Temp: 22.65°C, Humidity: 45.68%
+Temp: 22.65°C, Humidity: 45.69%
+```
+
+## What the bench showed (SHT3x@0x44)
+
+```json
+{}
+```
+
+## Bus transactions the back end decoded (26; first and last 15)
+
+```
+SHT3x @0x44 break
+SHT3x @0x44 soft reset
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.63 °C, RH 45.58 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.63 °C, RH 45.59 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.63 °C, RH 45.60 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.63 °C, RH 45.61 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.62 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.63 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.62 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.63 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.64 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.65 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.64 °C, RH 45.66 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.65 °C, RH 45.67 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.65 °C, RH 45.68 %, CRC ok
+SHT3x @0x44 measure, high repeatability, clock stretching
+SHT3x @0x44 T 22.65 °C, RH 45.69 %, CRC ok
+```
